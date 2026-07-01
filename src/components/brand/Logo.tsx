@@ -8,7 +8,7 @@ export function Logo({ compact = false, withIcon = true }: LogoProps) {
     <span className={compact ? 'logo logo-compact' : 'logo'}>
       {withIcon && (
         <img
-          src="/assets/logos/blue-platform-logo.png"
+          src="/assets/logos/blue-b-monogram.png"
           alt=""
           className="logo-icon"
         />

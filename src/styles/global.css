@@ -114,7 +114,7 @@ h1 span {
   min-height: 50vh;
   background:
     linear-gradient(to top, rgba(18, 20, 20, 0.8), transparent),
-    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80');
+    url('/assets/images/FloatDJ.jpg');
   background-size: cover;
   background-position: center;
   filter: grayscale(1);
