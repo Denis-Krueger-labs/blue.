@@ -1,144 +1,180 @@
-import { SectionLabel } from '../components/ui/SectionLabel';
-
 export function LegalPage() {
   return (
-    <main>
-      <section className="page-hero legal-hero">
-        <SectionLabel>Dokumentation</SectionLabel>
+    <main className="legal-doc-page">
+      <section className="legal-doc-hero">
+        <p className="eyebrow">Legal & Documentation</p>
         <h1>
-          Impressum, Datenschutz und <span>Credits.</span>
+          Impressum. <br />
+          & Credits.
         </h1>
-        <p className="page-hero-text">
-          Diese Seite enthält Platzhalterinformationen für das Hochschulprojekt
-          blue. und kann später mit echten Angaben ergänzt werden.
-        </p>
       </section>
 
-      <section className="legal-section" id="impressum">
-        <div className="legal-title">
-          <h2>Impressum</h2>
+      <div className="legal-doc-layout">
+        <aside className="legal-doc-sidebar">
+          <nav aria-label="Documentation sections">
+            <a href="#impressum">01. Impressum</a>
+            <a href="#datenschutz">02. Datenschutz</a>
+            <a href="#credits">03. Credits</a>
+          </nav>
+        </aside>
+
+        <div className="legal-doc-content">
+          <section className="legal-doc-section" id="impressum">
+            <h2 className="legal-doc-heading light">01. Impressum</h2>
+
+            <div className="legal-imprint-grid">
+              <div>
+                <h3>Angaben gemäß § 5 DDG</h3>
+                <p>
+                  <strong>blue.</strong>
+                  <br />
+                  Hochschulprojekt / Webdesign-Konzept
+                  <br />
+                  [Name / Projektgruppe einfügen]
+                  <br />
+                  [Hochschule einfügen]
+                  <br />
+                  Deutschland
+                </p>
+
+                <h3>Vertreten durch</h3>
+                <p>[Name / Projektverantwortliche Person einfügen]</p>
+              </div>
+
+              <div>
+                <h3>Kontakt</h3>
+                <p>
+                  E-Mail: concept@blue-project.com
+                  <br />
+                  Website: blue. Projektprototype
+                </p>
+
+                <h3>Hinweis zum Projektstatus</h3>
+                <p>
+                  Diese Website ist ein nicht-kommerzielles Hochschulprojekt.
+                  Alle Inhalte beschreiben ein fiktives Konzept für modulare
+                  schwimmende Eventflächen.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section className="legal-doc-section privacy" id="datenschutz">
+            <h2 className="legal-doc-heading aqua">02. Datenschutz</h2>
+
+            <div className="legal-text-block">
+              <h3>Allgemeine Hinweise</h3>
+              <p>
+                Diese Datenschutzhinweise beziehen sich auf einen statischen
+                Prototyp im Rahmen eines Hochschulprojekts. Die Website dient
+                der Darstellung eines fiktiven Konzepts und ist nicht als
+                produktiver Dienst gedacht.
+              </p>
+            </div>
+
+            <div className="legal-data-box">
+              <h3>Datenerfassung auf dieser Website</h3>
+
+              <p>
+                <strong>Keine echte Datenerhebung im Prototyp:</strong> Das
+                Kontaktformular ist aktuell ein visuelles Beispiel. Es sendet
+                keine Nachrichten ab und speichert keine personenbezogenen Daten.
+              </p>
+
+              <ul>
+                <li>Keine produktive Benutzerregistrierung</li>
+                <li>Keine Zahlungsabwicklung</li>
+                <li>Kein Newsletter-System</li>
+                <li>Keine eigene Analysefunktion im Prototyp</li>
+              </ul>
+            </div>
+
+            <div className="legal-text-block">
+              <h3>Kontaktformular</h3>
+              <p>
+                Falls das Kontaktformular später technisch umgesetzt wird,
+                müssen Zweck, Umfang, Rechtsgrundlage und Speicherdauer der
+                Datenverarbeitung ergänzt werden.
+              </p>
+            </div>
+
+            <div className="legal-text-block">
+              <h3>Externe Medien und Schriftarten</h3>
+              <p>
+                Für eine echte Veröffentlichung müssen eingebundene Schriftarten,
+                Bildquellen, Icons und externe Dienste final geprüft und
+                dokumentiert werden.
+              </p>
+            </div>
+          </section>
+
+          <section className="legal-doc-section" id="credits">
+            <h2 className="legal-doc-heading coral">03. Credits</h2>
+
+            <div className="legal-credit-grid">
+              <article className="legal-credit-card">
+                <h3>UI / UX Design</h3>
+                <h4>System.01</h4>
+                <p>
+                  Editorial Brutalism exploration for an academic web concept
+                  about modular floating event spaces.
+                </p>
+              </article>
+
+              <article className="legal-credit-card">
+                <h3>Development</h3>
+                <h4>Engine.blue</h4>
+                <p>
+                  React, TypeScript, Vite and CSS modules created as a static
+                  student prototype.
+                </p>
+              </article>
+            </div>
+
+            <div className="legal-assets-box">
+              <h3>Photography & Assets</h3>
+
+              <div className="legal-asset-grid">
+                <article>
+                  <img
+                    src="/assets/images/float-dj.jpg"
+                    alt="Floating stage and DJ setup on water"
+                  />
+                  <h4>Floating stage imagery</h4>
+                  <p>Event atmosphere and hero visuals.</p>
+                </article>
+
+                <article>
+                  <img
+                    src="/assets/images/float-piece.jpg"
+                    alt="Close-up of floating platform modules"
+                  />
+                  <h4>Platform module imagery</h4>
+                  <p>Technical and modular detail visuals.</p>
+                </article>
+
+                <article>
+                  <img
+                    src="/assets/logos/blue-platform-logo.png"
+                    alt="blue platform logo"
+                  />
+                  <h4>Logo & brand assets</h4>
+                  <p>blue. platform mark and visual identity.</p>
+                </article>
+              </div>
+            </div>
+
+            <div className="legal-text-block ai-note">
+              <h3>KI-Unterstützung</h3>
+              <p>
+                Teile der Konzeption, Strukturierung, Textentwicklung und
+                Code-Erstellung wurden KI-unterstützt vorbereitet und im
+                Projektkontext geprüft, angepasst und weiterentwickelt.
+              </p>
+            </div>
+          </section>
         </div>
-
-        <div className="legal-content">
-          <h3>Angaben gemäß § 5 DDG</h3>
-          <p>
-            Projektname: <strong>blue.</strong>
-          </p>
-          <p>
-            Art des Projekts:{' '}
-            <strong>Hochschulprojekt</strong>
-          </p>
-          <p>
-            Verantwortlich: <strong>[Placeholder]</strong>
-          </p>
-          <p>
-            Hochschule: <strong>Technische Hochschule Würzburg Schweinfurt</strong>
-          </p>
-          <p>
-            Kontakt: <strong>concept@blue-project.com</strong>
-          </p>
-
-          <h3>Hinweis</h3>
-          <p>
-            Diese Webseite ist ein nicht-kommerzielles Hochschulprojekt und
-            dient ausschließlich zu Präsentations- und Lernzwecken. Die Inhalte
-            beschreiben ein fiktives Konzept für modulare schwimmende
-            Eventplattformen.
-          </p>
-        </div>
-      </section>
-
-      <section className="legal-section" id="datenschutz">
-        <div className="legal-title">
-          <h2>Datenschutz</h2>
-        </div>
-
-        <div className="legal-content">
-          <h3>Allgemeine Hinweise</h3>
-          <p>
-            Diese Datenschutzhinweise beziehen sich auf einen statischen
-            Prototyp im Rahmen eines Hochschulprojekts. Die Webseite dient der
-            Darstellung eines fiktiven Konzepts.
-          </p>
-
-          <h3>Verantwortliche Stelle</h3>
-          <p>
-            Verantwortlich für dieses Projekt ist:{' '}
-            <strong>[Name / Projektgruppe einfügen]</strong>
-          </p>
-
-          <h3>Keine echte Datenerhebung im Prototyp</h3>
-          <p>
-            Der Prototyp verarbeitet keine echten personenbezogenen Daten, sofern
-            kein produktiver Backend-Dienst angebunden wird. Das Kontaktformular
-            ist aktuell als visuelles Beispiel gedacht und sendet keine
-            Nachrichten ab.
-          </p>
-
-          <h3>Kontaktformular</h3>
-          <p>
-            Falls das Kontaktformular später technisch umgesetzt wird, müssen
-            Zweck, Umfang und Rechtsgrundlage der Datenverarbeitung ergänzt
-            werden.
-          </p>
-
-          <h3>Eingebundene Schriftarten und Medien</h3>
-          <p>
-            Das Projekt kann externe Schriftarten, Icons oder Bildquellen
-            verwenden. Für eine echte Veröffentlichung müssen alle externen
-            Dienste, Lizenzen und Quellen geprüft und dokumentiert werden.
-          </p>
-
-          <h3>Rechte der betroffenen Personen</h3>
-          <p>
-            Bei einer echten Verarbeitung personenbezogener Daten müssen
-            Informationen zu Auskunft, Berichtigung, Löschung, Einschränkung der
-            Verarbeitung, Widerspruch und Beschwerderecht ergänzt werden.
-          </p>
-        </div>
-      </section>
-
-      <section className="legal-section" id="credits">
-        <div className="legal-title">
-          <h2>Credits</h2>
-        </div>
-
-        <div className="legal-content">
-          <h3>Projekt</h3>
-          <p>
-            blue. wurde als Hochschulprojekt erstellt. Ziel ist die visuelle und
-            technische Ausarbeitung eines fiktiven Webkonzepts für schwimmende
-            Eventplattformen.
-          </p>
-
-          <h3>Design</h3>
-          <p>
-            Das visuelle Konzept nutzt eine editorial-brutalistische
-            Designsprache mit starken Rastern, großen Typografien,
-            kontrastreichen Flächen und Festival-Atmosphäre.
-          </p>
-
-          <h3>Schriftarten</h3>
-          <p>
-            Für das Projekt werden Inter und JetBrains Mono als gestalterische
-            Grundlage verwendet.
-          </p>
-
-          <h3>Icons und Bildmaterial</h3>
-          <p>
-            Icons, Stockbilder und Bildplatzhalter dienen der visuellen
-            Ausarbeitung des Konzepts. Für eine echte Veröffentlichung müssen
-            Bildrechte und Lizenzen final geprüft werden.
-          </p>
-
-          <h3>KI-Unterstützung</h3>
-          <p>
-            Teile der Konzeption, Strukturierung, Textentwicklung und
-            Code-Erstellung wurden KI-unterstützt vorbereitet und anschließend
-            im Projektkontext geprüft und angepasst.
-          </p>
-        </div>
-      </section>
+      </div>
     </main>
   );
 }

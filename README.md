@@ -1,75 +1,194 @@
-# React + TypeScript + Vite
+# blue.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**blue.** is a university web design concept for modular floating stages and temporary event spaces.
 
-Currently, two official plugins are available:
+The project explores how water surfaces could become part of live event infrastructure: concerts, festivals, waterfront culture, pop-up venues, and temporary city events.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> blue. is a fictional/student concept prototype. It is not a real product, engineering system, or commercial service.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Concept
 
-## Expanding the ESLint configuration
+Land is limited, expensive, and often already occupied. blue. imagines a modular platform system that can create temporary event surfaces on water.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+The website explains the idea through:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- a landing page with the core visual identity
+- a concept page explaining the problem and system idea
+- a platforms page with modular stage and venue elements
+- a locations page showing possible waterfront settings
+- a team page with expandable member cards
+- a contact page with an experimental interface
+- a documentation page with Impressum, Datenschutz, and credits placeholders
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Design Direction
 
+The visual direction is **Editorial Festival Brutalism**.
+
+Core traits:
+
+- dark background
+- hard grid lines
+- huge uppercase typography
+- cyan/aqua highlights
+- coral/orange dot in `blue.`
+- high-contrast image treatment
+- grayscale images with color reveal on hover
+- minimal rounded corners
+- poster-like section layouts
+
+The goal is to avoid a generic corporate landing page and instead make the project feel like an experimental event concept archive.
+
+---
+
+## Tech Stack
+
+- React
+- TypeScript
+- Vite
+- CSS
+- React Router
+
+---
+
+## Project Structure
+
+```text
+src/
+├─ components/
+│  ├─ brand/
+│  │  └─ Logo.tsx
+│  ├─ layout/
+│  │  ├─ Footer.tsx
+│  │  ├─ Navbar.tsx
+│  │  └─ PageShell.tsx
+│  └─ ui/
+│     ├─ ImagePanel.tsx
+│     ├─ InfoCard.tsx
+│     ├─ Marquee.tsx
+│     └─ SectionLabel.tsx
+├─ data/
+│  ├─ images.ts
+│  ├─ navigation.ts
+│  └─ team.ts
+├─ pages/
+│  ├─ ConceptPage.tsx
+│  ├─ ContactPage.tsx
+│  ├─ HomePage.tsx
+│  ├─ LegalPage.tsx
+│  ├─ LocationsPage.tsx
+│  ├─ NotFoundPage.tsx
+│  ├─ PlatformsPage.tsx
+│  └─ TeamPage.tsx
+├─ styles/
+│  └─ global.css
+├─ App.tsx
+└─ main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Getting Started
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Install dependencies:
 
+```bash
+npm install
 ```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build the project:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+---
+
+## Pages
+
+| Route | Description |
+| --- | --- |
+| `/` | Landing page and project overview |
+| `/concept` | Explanation of the blue. concept |
+| `/platforms` | Modular platform and event-space system |
+| `/locations` | Possible waterfront locations |
+| `/team` | Team / project collective page |
+| `/contact` | Static contact prototype |
+| `/legal` | Impressum, Datenschutz, Credits |
+
+---
+
+## Assets
+
+Project assets are stored in:
+
+```text
+public/assets/
+├─ images/
+└─ logos/
+```
+
+Important files include:
+
+```text
+public/assets/logos/blue-platform-logo.png
+public/assets/logos/blue-b-monogram.png
+```
+
+Image filenames should stay lowercase and use hyphens, for example:
+
+```text
+float-dj.jpg
+float-piece.jpg
+float-construction.jpg
+```
+
+---
+
+## Legal / Privacy Note
+
+The website is a static student prototype. The contact form is non-functional and does not submit or store data.
+
+The Impressum and Datenschutz sections contain placeholders and must be replaced with real project information before any public or official release.
+
+---
+
+## AI Usage Statement
+
+AI tools were used to support ideation, text drafting, layout planning, and code generation. All generated outputs were reviewed, edited, and adapted in the project context.
+
+---
+
+## Status
+
+Current state:
+
+- React/Vite project initialized
+- routing implemented
+- shared layout components added
+- main pages designed and implemented
+- assets integrated
+- legal/documentation placeholder page added
+
+Next possible improvements:
+
+- replace placeholder legal data with real project information
+- add real team member names and photos
+- improve accessibility testing
+- add deployment configuration
+- final responsive QA pass
