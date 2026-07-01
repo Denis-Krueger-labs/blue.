@@ -2296,3 +2296,382 @@ h1 span {
     height: 300px;
   }
 }
+
+/* =========================
+   Platforms Brutalist Modules
+========================= */
+
+.platform-command-hero {
+  display: grid;
+  grid-template-columns: 8fr 4fr;
+  gap: 2rem;
+  min-height: 420px;
+  padding: 5rem 2rem 3rem;
+  border-bottom: 2px solid var(--border);
+  background: #0c0f0f;
+}
+
+.platform-command-copy {
+  align-self: end;
+}
+
+.platform-command-copy h1 {
+  max-width: 960px;
+  font-size: clamp(3.4rem, 7vw, 6.4rem);
+}
+
+.platform-command-copy h1 .coral-dot {
+  color: var(--coral);
+}
+
+.platform-command-copy p {
+  max-width: 650px;
+  margin: 2rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.platform-command-meta {
+  align-self: end;
+  justify-self: end;
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.platform-command-meta span {
+  display: block;
+  color: var(--coral);
+}
+
+.platform-command-meta p {
+  margin: 0.25rem 0 0;
+  color: var(--text);
+}
+
+.platform-module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 2px solid var(--border);
+}
+
+.platform-module-card {
+  min-height: 680px;
+  display: flex;
+  flex-direction: column;
+  border-right: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  background: var(--background);
+}
+
+.platform-module-card:nth-child(3n) {
+  border-right: 0;
+}
+
+.platform-module-card:hover {
+  background: var(--text);
+  color: var(--background);
+}
+
+.platform-module-main {
+  flex: 1;
+  padding: 2rem;
+}
+
+.platform-module-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.platform-module-heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.platform-module-code {
+  flex: 0 0 auto;
+  border: 2px solid currentColor;
+  padding: 0.35rem 0.55rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.platform-module-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  background: #0c0f0f;
+}
+
+.platform-module-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.2);
+  transform: scale(1.04);
+  transition:
+    filter 280ms ease,
+    transform 280ms ease;
+}
+
+.platform-module-card:hover .platform-module-image img {
+  filter: grayscale(0) contrast(1);
+  transform: scale(1);
+}
+
+.platform-module-freeform {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: var(--text);
+  font-size: clamp(4rem, 8vw, 7rem);
+  line-height: 0.84;
+  letter-spacing: -0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.platform-module-card:hover .platform-module-freeform {
+  color: var(--background);
+}
+
+.platform-module-main > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.platform-module-card:hover .platform-module-main > p {
+  color: var(--background);
+}
+
+.platform-module-action {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  border-top: 2px solid var(--border);
+  padding: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.platform-module-action span:last-child {
+  font-size: 1.3rem;
+}
+
+.platform-integrity-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 2px solid var(--border);
+  background: #051520;
+}
+
+.platform-integrity-copy {
+  padding: 3rem;
+  border-right: 2px solid var(--border);
+}
+
+.platform-integrity-copy h2 {
+  margin: 0 0 2rem;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.platform-integrity-copy p {
+  max-width: 680px;
+  margin: 0 0 2rem;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.platform-integrity-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.platform-integrity-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.platform-integrity-list li::before {
+  content: '✓';
+  width: 1rem;
+  height: 1rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--aqua);
+  color: var(--aqua);
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+.platform-integrity-image {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  background: #0c0f0f;
+}
+
+.platform-integrity-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.2);
+  opacity: 0.88;
+}
+
+.platform-bottom-cta {
+  padding: 5rem 2rem;
+  border-bottom: 2px solid var(--border);
+  text-align: center;
+  background: var(--background);
+}
+
+.platform-bottom-cta h2 {
+  max-width: 1100px;
+  margin: 0 auto 2rem;
+  font-size: clamp(4rem, 9vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.platform-bottom-cta h2 span {
+  color: var(--coral);
+}
+
+.platform-cta-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.platform-cta-actions a {
+  border: 2px solid var(--text);
+  padding: 1.25rem 2.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.platform-cta-actions a:first-child {
+  background: var(--text);
+  color: var(--background);
+}
+
+.platform-cta-actions a:hover {
+  background: var(--aqua);
+  color: #00363a;
+}
+
+/* =========================
+   Platforms responsive overrides
+========================= */
+
+@media (max-width: 1100px) {
+  .platform-module-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .platform-module-card:nth-child(3n) {
+    border-right: 2px solid var(--border);
+  }
+
+  .platform-module-card:nth-child(2n) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .platform-command-hero,
+  .platform-integrity-section {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-command-hero {
+    padding: 4rem 2rem 3rem;
+  }
+
+  .platform-command-meta {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .platform-integrity-copy {
+    border-right: 0;
+    border-bottom: 2px solid var(--border);
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .platform-module-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-module-card,
+  .platform-module-card:nth-child(2n),
+  .platform-module-card:nth-child(3n) {
+    border-right: 0;
+  }
+
+  .platform-module-main {
+    padding: 1.5rem;
+  }
+
+  .platform-cta-actions a {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platform-module-image img {
+    transition: none;
+  }
+}
