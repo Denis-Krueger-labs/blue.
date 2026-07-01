@@ -1,5 +1,7 @@
+import { ImagePanel } from '../components/ui/ImagePanel';
 import { InfoCard } from '../components/ui/InfoCard';
 import { SectionLabel } from '../components/ui/SectionLabel';
+import { images } from '../data/images';
 
 const conceptPoints = [
   {
@@ -64,6 +66,19 @@ export function ConceptPage() {
             stages, lounges, walkways, and gathering areas on water.
           </p>
         </div>
+      </section>
+
+      <section className="image-split">
+        <ImagePanel
+          src={images.platformDetailAlt}
+          alt="Detailed close-up of floating dock platform elements"
+          label="Physical platform idea"
+        />
+        <ImagePanel
+          src={images.party}
+          alt="Crowd at a waterfront festival stage at night"
+          label="Festival-on-water atmosphere"
+        />
       </section>
 
       <section className="stack-section">

@@ -1,5 +1,7 @@
+import { ImagePanel } from '../components/ui/ImagePanel';
 import { InfoCard } from '../components/ui/InfoCard';
 import { SectionLabel } from '../components/ui/SectionLabel';
+import { images } from '../data/images';
 
 const platformModules = [
   {
@@ -62,6 +64,19 @@ export function PlatformsPage() {
             create a different shape on the water.
           </p>
         </div>
+      </section>
+
+      <section className="image-split">
+        <ImagePanel
+          src={images.platformDetail}
+          alt="Close-up of modular floating platform connection pieces"
+          label="Module detail / floating platform"
+        />
+        <ImagePanel
+          src={images.construction}
+          alt="Floating event platform construction in a harbor"
+          label="Waterfront setup / stage structure"
+        />
       </section>
 
       <section className="stack-section">

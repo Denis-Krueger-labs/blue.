@@ -1,5 +1,7 @@
+import { ImagePanel } from '../components/ui/ImagePanel';
 import { InfoCard } from '../components/ui/InfoCard';
 import { SectionLabel } from '../components/ui/SectionLabel';
+import { images } from '../data/images';
 
 const locationCards = [
   {
@@ -35,9 +37,9 @@ const locationCards = [
     text: 'Harbors already have infrastructure, visibility, and atmosphere, making them strong event locations.',
   },
   {
-  title: 'Canal Districts',
-  text: 'Historic canal areas could host smaller floating stages, art events, and cultural nights directly on the water.',
-},
+    title: 'Canal Districts',
+    text: 'Historic canal areas could host smaller floating stages, art events, and cultural nights directly on the water.',
+  },
 ];
 
 const useCases = [
@@ -75,6 +77,19 @@ export function LocationsPage() {
             experience.
           </p>
         </div>
+      </section>
+
+      <section className="image-split">
+        <ImagePanel
+          src={images.harbour}
+          alt="Night harbor with floating event area and city lights"
+          label="Harbor / skyline / water"
+        />
+        <ImagePanel
+          src={images.party}
+          alt="Night waterfront concert with crowd and stage lights"
+          label="Waterfront festival atmosphere"
+        />
       </section>
 
       <section className="stack-section">
