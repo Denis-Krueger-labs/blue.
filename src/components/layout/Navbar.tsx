@@ -22,8 +22,30 @@ export function Navbar() {
         ))}
       </nav>
 
-      <NavLink className="navbar-cta" to="/contact">
-        Start Project
+      <NavLink className="navbar-cta brutal-btn" to="/contact">
+        <span className="brutal-btn-face brutal-btn-static">
+          <span className="brutal-btn-text">Start Project</span>
+          <span className="brutal-btn-icon" aria-hidden="true">
+            →
+          </span>
+        </span>
+
+        <span className="brutal-btn-face brutal-btn-hover" aria-hidden="true">
+          <span className="brutal-btn-marquee">
+            <span className="brutal-btn-marquee-half">
+              <span className="brutal-btn-text">LET'S TALK</span>
+              <span className="brutal-btn-icon">→</span>
+            </span>
+            <span className="brutal-btn-marquee-half">
+              <span className="brutal-btn-text">LET'S TALK</span>
+              <span className="brutal-btn-icon">→</span>
+            </span>
+            <span className="brutal-btn-marquee-half">
+              <span className="brutal-btn-text">LET'S TALK</span>
+              <span className="brutal-btn-icon">→</span>
+            </span>
+          </span>
+        </span>
       </NavLink>
     </header>
   );
