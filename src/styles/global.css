@@ -596,3 +596,11 @@ h1 span {
     border-bottom: 0;
   }
 }
+
+.locations-hero {
+  background:
+    linear-gradient(rgba(18, 20, 20, 0.82), rgba(18, 20, 20, 0.82)),
+    radial-gradient(circle at 30% 30%, rgba(0, 238, 252, 0.2), transparent 35%),
+    radial-gradient(circle at 85% 25%, rgba(229, 68, 0, 0.18), transparent 32%),
+    #121414;
+}
