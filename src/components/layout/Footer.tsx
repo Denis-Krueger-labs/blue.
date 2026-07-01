@@ -1,5 +1,6 @@
 import { footerNavigation } from '../../data/navigation';
 import { Logo } from '../brand/Logo';
+import { ThemeToggle } from '../ui/ThemeToggle';
 
 export function Footer() {
   return (
@@ -20,6 +21,8 @@ export function Footer() {
             </a>
           ))}
         </nav>
+
+        <ThemeToggle />
       </div>
 
       <p className="footer-tagline">Where land ends, blue begins.</p>
