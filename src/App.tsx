@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { PageShell } from './components/layout/PageShell';
+import { ScrollToTop } from './components/layout/ScrollToTop';
 import { ConceptPage } from './pages/ConceptPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
@@ -13,6 +14,7 @@ import './styles/global.css';
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <PageShell>
         <Routes>
           <Route path="/" element={<HomePage />} />

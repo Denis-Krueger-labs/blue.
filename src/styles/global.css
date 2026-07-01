@@ -1540,7 +1540,7 @@ h1 span {
 }
 
 .platform-module-card {
-  min-height: 680px;
+  min-height: 620px;
   display: flex;
   flex-direction: column;
   border-right: 2px solid var(--border);
@@ -1554,7 +1554,9 @@ h1 span {
 
 .platform-module-main {
   flex: 1;
-  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 2vw, 2rem);
 }
 
 .platform-module-heading {
@@ -1562,12 +1564,14 @@ h1 span {
   justify-content: space-between;
   gap: 1rem;
   align-items: flex-start;
-  margin-bottom: 2rem;
+  min-height: 7rem;
+  margin-bottom: 1.5rem;
 }
 
 .platform-module-heading h2 {
   margin: 0;
-  font-size: clamp(1.9rem, 3.5vw, 3rem);
+  max-width: 11ch;
+  font-size: clamp(1.9rem, 3vw, 3rem);
   line-height: 0.95;
   letter-spacing: -0.06em;
   text-transform: uppercase;
@@ -1585,10 +1589,10 @@ h1 span {
 
 .platform-module-image {
   position: relative;
-  height: 340px;
+  height: clamp(250px, 21vw, 320px);
   display: grid;
   place-items: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   overflow: hidden;
   border: 2px solid var(--border);
   background: var(--surface-dark);
@@ -1621,6 +1625,7 @@ h1 span {
 
 .platform-module-main > p {
   margin: 0;
+  max-width: 46ch;
   color: var(--muted);
   line-height: 1.7;
 }
@@ -2797,9 +2802,32 @@ h1 span {
 }
 
 .terminal-submit-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  min-height: 170px;
+  padding: 0;
+  border-right: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
+}
+
+.terminal-submit-row::before {
+  content: 'SUBMIT.05';
   display: flex;
-  justify-content: flex-end;
-  padding-top: 2rem;
+  align-items: center;
+  padding: 1rem;
+  border-right: 2px solid var(--text);
+  background: var(--surface);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.terminal-submit-row .terminal-submit {
+  justify-self: end;
+  align-self: center;
+  margin: 2rem;
 }
 
 .terminal-submit {
@@ -3708,7 +3736,9 @@ h1 span {
   line-height: 0.95;
   letter-spacing: -0.06em;
   text-transform: uppercase;
-  color: rgba(226, 226, 226, 0.16);
+  color: rgba(226, 226, 226, 0.42);
+  background:
+    linear-gradient(90deg, transparent, rgba(0, 238, 252, 0.08), transparent);
 }
 
 /* =========================
@@ -4055,6 +4085,7 @@ h1 span {
 [data-theme='light'] .not-found-action-panel,
 [data-theme='light'] .not-found-radar-card,
 [data-theme='light'] .terminal-form label > span,
+[data-theme='light'] .terminal-submit-row::before,
 [data-theme='light'] .contact-console-info,
 [data-theme='light'] .legal-data-box {
   background: var(--surface-dark);
@@ -4084,6 +4115,12 @@ h1 span {
 [data-theme='light'] .not-found-marquee {
   background: var(--coral);
   color: #180500;
+}
+
+[data-theme='light'] .footer-tagline {
+  color: rgba(16, 19, 19, 0.72);
+  background:
+    linear-gradient(90deg, transparent, rgba(16, 19, 19, 0.12), transparent);
 }
 
 [data-theme='light'] .home-map-panel {
@@ -4442,6 +4479,21 @@ h1 span {
     border-bottom: 2px solid var(--text);
   }
 
+  .terminal-submit-row {
+    grid-template-columns: 1fr;
+  }
+
+  .terminal-submit-row::before {
+    border-right: 0;
+    border-bottom: 2px solid var(--text);
+  }
+
+  .terminal-submit-row .terminal-submit {
+    justify-self: stretch;
+    justify-content: center;
+    margin: 1rem;
+  }
+
   .legal-title h2 {
     position: static;
   }
@@ -4606,5 +4658,232 @@ h1 span {
   .home-image-panel img {
     transition: none;
     animation: none;
+  }
+}
+
+
+/* === HARD OVERRIDES FIX 28 ===============================================
+   Footer slogan visibility, platform card rhythm, contact submit connector.
+   Added at the very end so these rules actually win.
+========================================================================== */
+
+/* Platforms: make the cards feel less random by using a fixed internal rhythm. */
+.platform-module-card {
+  min-height: 0 !important;
+}
+
+.platform-module-main {
+  display: grid !important;
+  grid-template-rows: 7.25rem minmax(260px, 320px) auto !important;
+  gap: 1.4rem !important;
+  padding: clamp(1.4rem, 2vw, 2rem) !important;
+}
+
+.platform-module-heading {
+  min-height: 0 !important;
+  height: 7.25rem !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: start !important;
+}
+
+.platform-module-heading h2 {
+  max-width: 11ch !important;
+  font-size: clamp(2rem, 3vw, 3.4rem) !important;
+  line-height: 0.92 !important;
+}
+
+.platform-module-image {
+  height: 100% !important;
+  min-height: 260px !important;
+  margin: 0 !important;
+}
+
+.platform-module-main > p {
+  margin: 0 !important;
+  max-width: 46ch !important;
+}
+
+.platform-module-action {
+  min-height: 3.75rem !important;
+}
+
+/* Footer: force the slogan to actually show in both themes. */
+.footer-tagline {
+  display: block !important;
+  margin: 0 !important;
+  padding: clamp(1.5rem, 4vw, 3rem) 2rem !important;
+  color: rgba(226, 226, 226, 0.58) !important;
+  background:
+    linear-gradient(90deg, transparent, rgba(0, 238, 252, 0.1), transparent) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+[data-theme='light'] .footer-tagline {
+  color: rgba(16, 19, 19, 0.76) !important;
+  background:
+    linear-gradient(90deg, transparent, rgba(16, 19, 19, 0.13), transparent) !important;
+}
+
+/* Contact: remove the lonely line and connect the button to the form block. */
+.terminal-submit-row {
+  display: grid !important;
+  grid-template-columns: 180px 1fr !important;
+  min-height: 170px !important;
+  padding: 0 !important;
+  border-left: 2px solid var(--text) !important;
+  border-right: 2px solid var(--text) !important;
+  border-bottom: 2px solid var(--text) !important;
+  border-top: 0 !important;
+}
+
+.terminal-submit-row::before {
+  content: 'SUBMIT.05' !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 1rem !important;
+  border-right: 2px solid var(--text) !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.terminal-submit-row .terminal-submit {
+  justify-self: end !important;
+  align-self: center !important;
+  margin: 2rem !important;
+}
+
+@media (max-width: 900px) {
+  .platform-module-main {
+    grid-template-rows: auto minmax(220px, 280px) auto !important;
+  }
+
+  .platform-module-heading {
+    height: auto !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .terminal-submit-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .terminal-submit-row::before {
+    border-right: 0 !important;
+    border-bottom: 2px solid var(--text) !important;
+  }
+
+  .terminal-submit-row .terminal-submit {
+    justify-self: stretch !important;
+    justify-content: center !important;
+    margin: 1rem !important;
+  }
+}
+
+
+/* === HARD OVERRIDES FIX 29 ===============================================
+   Make location/platform images aggressively fill their frames.
+========================================================================== */
+
+/* Kill letterboxing/side gaps on location cards. */
+.location-feature-image,
+.location-compact-image,
+.platform-module-image {
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: var(--background) !important;
+}
+
+.location-feature-image img,
+.location-compact-image img,
+.platform-module-image img {
+  position: absolute !important;
+  inset: -1px !important;
+  width: calc(100% + 2px) !important;
+  height: calc(100% + 2px) !important;
+  min-width: calc(100% + 2px) !important;
+  min-height: calc(100% + 2px) !important;
+  display: block !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  transform: scale(1.12) !important;
+}
+
+/* Keep hover color reveal, but do not shrink back enough to reveal bars. */
+.location-feature-card:hover .location-feature-image img,
+.location-compact-card:hover .location-compact-image img,
+.platform-module-card:hover .platform-module-image img {
+  filter: grayscale(0) !important;
+  transform: scale(1.07) !important;
+}
+
+/* Some source images have edge darkness/letterbox-ish borders, crop a little harder. */
+.location-compact-card:nth-child(3) .location-compact-image img,
+.location-compact-card:nth-child(4) .location-compact-image img,
+.location-compact-card:nth-child(5) .location-compact-image img,
+.location-feature-card .location-feature-image img {
+  transform: scale(1.18) !important;
+}
+
+.location-compact-card:nth-child(3):hover .location-compact-image img,
+.location-compact-card:nth-child(4):hover .location-compact-image img,
+.location-compact-card:nth-child(5):hover .location-compact-image img,
+.location-feature-card:hover .location-feature-image img {
+  transform: scale(1.12) !important;
+}
+
+/* Put the coordinate labels above the now-cropped images. */
+.location-feature-image span {
+  z-index: 2 !important;
+}
+
+/* Keep the card crop stable on very wide screens. */
+.location-feature-image {
+  height: clamp(420px, 30vw, 560px) !important;
+}
+
+.location-compact-image {
+  height: clamp(300px, 22vw, 420px) !important;
+}
+
+.platform-module-image {
+  height: clamp(280px, 22vw, 360px) !important;
+}
+
+
+/* === FOOTER NAV FIX 30 ===================================================
+   Footer legal links only, stacked vertically.
+========================================================================== */
+
+.footer-main .footer-links {
+  justify-self: end !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+  gap: 0.65rem !important;
+  overflow: visible !important;
+}
+
+.footer-main .footer-links a {
+  width: fit-content !important;
+  text-align: right !important;
+}
+
+@media (max-width: 1200px) {
+  .footer-main .footer-links {
+    justify-self: start !important;
+    align-items: flex-start !important;
+  }
+
+  .footer-main .footer-links a {
+    text-align: left !important;
   }
 }
