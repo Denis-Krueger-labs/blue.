@@ -1,40 +1,31 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { PageShell } from './components/layout/PageShell';
+import { ConceptPage } from './pages/ConceptPage';
+import { ContactPage } from './pages/ContactPage';
+import { HomePage } from './pages/HomePage';
+import { LegalPage } from './pages/LegalPage';
+import { LocationsPage } from './pages/LocationsPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { PlatformsPage } from './pages/PlatformsPage';
+import { TeamPage } from './pages/TeamPage';
 import './styles/global.css';
 
 function App() {
   return (
-    <PageShell>
-      <main>
-        <section className="hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow">The next stage is liquid</p>
-
-            <h1>
-              Turn the <span>water</span> into the main stage.
-            </h1>
-
-            <p className="hero-text">
-              blue is a concept for modular floating stages and event spaces
-              that bring festivals, concerts, and waterfront events onto the
-              water.
-            </p>
-
-            <div className="button-row">
-              <a href="#concept" className="button button-primary">
-                Explore Concept
-              </a>
-              <a href="#platforms" className="button button-secondary">
-                See Platforms
-              </a>
-            </div>
-          </div>
-
-          <div className="hero-visual">
-            <div className="grid-overlay" />
-          </div>
-        </section>
-      </main>
-    </PageShell>
+    <BrowserRouter>
+      <PageShell>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/concept" element={<ConceptPage />} />
+          <Route path="/platforms" element={<PlatformsPage />} />
+          <Route path="/locations" element={<LocationsPage />} />
+          <Route path="/team" element={<TeamPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/legal" element={<LegalPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </PageShell>
+    </BrowserRouter>
   );
 }
 

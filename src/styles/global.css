@@ -286,3 +286,20 @@ h1 span {
     justify-content: flex-start;
   }
 }
+
+.page-content {
+  min-height: 70vh;
+}
+
+.page-hero {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.page-hero h1 {
+  max-width: 1000px;
+}
