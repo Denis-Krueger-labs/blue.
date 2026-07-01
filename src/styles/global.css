@@ -604,3 +604,98 @@ h1 span {
     radial-gradient(circle at 85% 25%, rgba(229, 68, 0, 0.18), transparent 32%),
     #121414;
 }
+
+.team-hero {
+  background:
+    linear-gradient(rgba(18, 20, 20, 0.82), rgba(18, 20, 20, 0.82)),
+    radial-gradient(circle at 20% 75%, rgba(0, 238, 252, 0.2), transparent 36%),
+    radial-gradient(circle at 80% 20%, rgba(229, 68, 0, 0.2), transparent 34%),
+    #121414;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.team-card {
+  min-height: 360px;
+  padding: 2rem;
+  border-right: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  background: var(--background);
+}
+
+.team-card:nth-child(4n) {
+  border-right: 0;
+}
+
+.team-card:hover {
+  background: var(--aqua);
+  color: #00363a;
+}
+
+.team-number {
+  display: block;
+  margin-bottom: 2rem;
+  color: var(--coral);
+  font-size: 4rem;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.team-card h3 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+
+.team-role {
+  margin: 0 0 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aqua);
+}
+
+.team-focus {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.team-card:hover .team-number,
+.team-card:hover .team-role,
+.team-card:hover .team-focus {
+  color: #00363a;
+}
+
+@media (max-width: 1200px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .team-card:nth-child(4n) {
+    border-right: 2px solid var(--border);
+  }
+
+  .team-card:nth-child(2n) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-card,
+  .team-card:nth-child(2n),
+  .team-card:nth-child(4n) {
+    border-right: 0;
+  }
+}
