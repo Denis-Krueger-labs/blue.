@@ -3675,6 +3675,7 @@ h1 span {
   grid-area: theme;
   justify-self: start;
   align-self: start;
+  width: fit-content;
 }
 
 .footer-main .footer-links {
@@ -3779,15 +3780,19 @@ h1 span {
 ========================= */
 
 .theme-toggle {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 1rem;
-  min-width: 300px;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .theme-toggle-copy {
   display: grid;
   gap: 0.25rem;
+  min-width: 9rem;
 }
 
 .theme-toggle-label {
@@ -4187,7 +4192,8 @@ h1 span {
   }
 
   .theme-toggle {
-    width: min(360px, 100%);
+    width: fit-content;
+    max-width: 100%;
   }
 
   .platform-module-grid {
@@ -4567,8 +4573,9 @@ h1 span {
 
 
   .theme-toggle {
-    width: 100%;
-    justify-content: space-between;
+    width: fit-content;
+    max-width: 100%;
+    justify-content: flex-start;
   }
 
   .theme-orbit-toggle {
