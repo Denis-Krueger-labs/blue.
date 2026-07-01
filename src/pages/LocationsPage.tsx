@@ -1,156 +1,143 @@
-import { ImagePanel } from '../components/ui/ImagePanel';
-import { InfoCard } from '../components/ui/InfoCard';
-import { SectionLabel } from '../components/ui/SectionLabel';
-import { images } from '../data/images';
-
-const locationCards = [
+const featuredLocations = [
   {
-    title: 'Los Angeles Coast',
-    text: 'A floating stage could extend beach and city festival culture directly onto the Pacific waterfront.',
+    title: 'LA Coast',
+    coordinates: '34.0522° N, 118.2437° W',
+    image: '/assets/images/la-stock.png',
+    text: 'A floating stage could extend beach culture, city festivals, and coastal events directly onto the Pacific waterfront.',
+    tags: ['Pacific', 'Festival', 'Active'],
   },
   {
-    title: 'New York Harbor',
-    text: 'The skyline becomes part of the show, turning the harbor into a dramatic event backdrop.',
-  },
-  {
-    title: 'Miami Bay',
-    text: 'Warm nights, water reflections, music, and nightlife make the bay a natural setting for blue.',
-  },
-  {
-    title: 'Island Nations',
-    text: 'In places where land is limited, water can become an additional cultural and event surface.',
-  },
-  {
-    title: 'Lakes',
-    text: 'Summer festivals near lakes could use floating platforms for stages, lounges, or viewing decks.',
-  },
-  {
-    title: 'Rivers',
-    text: 'Urban rivers could become temporary routes, stages, and gathering points for cultural events.',
-  },
-  {
-    title: 'Festival Waterfronts',
-    text: 'Existing festival areas near water could expand without taking over more land.',
-  },
-  {
-    title: 'City Harbors',
-    text: 'Harbors already have infrastructure, visibility, and atmosphere, making them strong event locations.',
-  },
-  {
-    title: 'Canal Districts',
-    text: 'Historic canal areas could host smaller floating stages, art events, and cultural nights directly on the water.',
+    title: 'NY Harbor',
+    coordinates: '40.7128° N, 74.0060° W',
+    image: '/assets/images/ny-coast.png',
+    text: 'The skyline becomes part of the show, turning the harbor into a dramatic event backdrop for floating venues.',
+    tags: ['Atlantic', 'Skyline', 'Phase 2'],
   },
 ];
 
-const useCases = [
-  'Music festivals',
-  'City culture nights',
-  'Temporary waterfront venues',
-  'Floating club spaces',
-  'Brand activations',
-  'Open-air performances',
+const compactLocations = [
+  {
+    title: 'Miami Bay',
+    image: '/assets/images/miami-bay.png',
+    text: 'Warm nights, water reflections, music, and nightlife make the bay a natural setting for blue.',
+    status: 'EST. 2026',
+  },
+  {
+    title: 'Tokyo Port',
+    image: '/assets/images/tokyo-port.png',
+    text: 'Dense waterfront districts could use modular platforms for temporary cultural and event spaces.',
+    status: 'CONCEPT',
+  },
+  {
+    title: 'London Thames',
+    image: '/assets/images/london-thames.png',
+    text: 'A historical river setting where culture, architecture, and water already shape the city identity.',
+    status: 'DEVELOPMENT',
+  },
 ];
 
 export function LocationsPage() {
   return (
     <main>
-      <section className="page-hero locations-hero">
-        <SectionLabel>Locations</SectionLabel>
-        <h1>
-          Anywhere with <span>water.</span>
-        </h1>
-        <p className="page-hero-text">
-          blue is designed for places where water is part of the identity, and
-          land is limited, expensive, or simply not enough.
-        </p>
-      </section>
-
-      <section className="split-section">
-        <div className="section-title-block">
-          <h2>Water as venue</h2>
-        </div>
-
-        <div className="section-text-block">
-          <p className="big-statement">
-            Every waterfront has its own atmosphere. blue imagines event spaces
-            that use water, skyline, coastline, and reflection as part of the
-            experience.
-          </p>
-        </div>
-      </section>
-
-      <section className="image-split">
-        <ImagePanel
-          src={images.harbour}
-          alt="Night harbor with floating event area and city lights"
-          label="Harbor / skyline / water"
-        />
-        <ImagePanel
-          src={images.party}
-          alt="Night waterfront concert with crowd and stage lights"
-          label="Waterfront festival atmosphere"
-        />
-      </section>
-
-      <section className="stack-section">
-        <div className="section-intro">
-          <SectionLabel>Possible places</SectionLabel>
-          <h2>Where blue could happen</h2>
+      <section className="locations-command-hero">
+        <div className="locations-hero-copy">
+          <p className="eyebrow">Global reach</p>
+          <h1>
+            Anywhere with <span>water.</span>
+          </h1>
           <p>
-            The concept works best where location matters: coastlines, harbors,
-            lakes, rivers, and places where the water already shapes the local
-            identity.
+            blue. is designed for places where water is part of the identity,
+            and land is limited, expensive, or simply not enough.
           </p>
         </div>
 
-        <div className="module-grid">
-          {locationCards.map((location, index) => (
-            <InfoCard
-              key={location.title}
-              index={`0${index + 1}`}
-              title={location.title}
-              text={location.text}
+        <div className="locations-logo-panel">
+          <img
+            src="/assets/logos/blue-platform-logo.png"
+            alt="blue platform logo"
+          />
+        </div>
+      </section>
+
+      <section className="location-showcase-grid">
+        {featuredLocations.map((location) => (
+          <article className="location-feature-card" key={location.title}>
+            <div className="location-feature-image">
+              <img src={location.image} alt={`${location.title} waterfront`} />
+              <span>{location.coordinates}</span>
+            </div>
+
+            <div className="location-feature-content">
+              <div className="location-card-title-row">
+                <h2>{location.title}</h2>
+                <span aria-hidden="true">↗</span>
+              </div>
+
+              <p>{location.text}</p>
+
+              <div className="location-tags">
+                {location.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+
+        {compactLocations.map((location) => (
+          <article className="location-compact-card" key={location.title}>
+            <div className="location-compact-image">
+              <img src={location.image} alt={`${location.title} waterfront`} />
+            </div>
+
+            <div className="location-compact-content">
+              <h2>{location.title}</h2>
+              <p>{location.text}</p>
+              <strong>{location.status}</strong>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="suggest-location-section">
+        <div className="suggest-location-copy">
+          <h2>Suggest a location.</h2>
+          <p>
+            blue. works best where water already shapes the city, the event, or
+            the local culture. Suggest a waterfront, harbor, beach, lake, river,
+            or island setting.
+          </p>
+
+          <form className="suggest-location-form">
+            <input
+              type="text"
+              name="location"
+              placeholder="Coordinates or city"
             />
-          ))}
-        </div>
-      </section>
-
-      <section className="split-section">
-        <div className="section-title-block">
-          <h2>Use cases</h2>
+            <button type="button">Request site analysis</button>
+          </form>
         </div>
 
-        <div className="location-grid compact-grid">
-          {useCases.map((useCase) => (
-            <article className="location-card" key={useCase}>
-              {useCase}
-            </article>
-          ))}
-        </div>
-      </section>
+        <div className="location-node-map">
+          <div className="location-node-grid" aria-hidden="true" />
 
-      <section className="split-section">
-        <div className="section-title-block">
-          <h2>Why location matters</h2>
-        </div>
+          <img
+            src="/assets/logos/blue-platform-logo.png"
+            alt=""
+            className="location-node-logo"
+          />
 
-        <div className="section-text-block">
-          <p className="big-statement">
-            A floating stage does not hide the place around it. It frames it.
-            The city, the shore, and the water become part of the show.
-          </p>
-        </div>
-      </section>
-
-      <section className="cta-section">
-        <h2>Pick a waterfront. Imagine the stage.</h2>
-        <div className="button-row center">
-          <a href="/concept" className="button button-primary">
-            Explore Concept
-          </a>
-          <a href="/contact" className="button button-secondary">
-            Contact blue
-          </a>
+          <div className="location-node-status">
+            <span>Live node status</span>
+            <div>
+              <p>
+                <i className="node-dot node-dot-aqua" /> 98 active
+              </p>
+              <p>
+                <i className="node-dot node-dot-coral" /> 12 syncing
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     </main>
