@@ -59,6 +59,10 @@ export function ConceptPage() {
             Grid
           </div>
 
+          <div className="concept-water-grid-logo" aria-hidden="true">
+            <img src="/assets/logos/blue-platform-logo.png" alt="" />
+          </div>
+
           <div className="concept-coordinate">
             Coord: 52.3676° N, 4.9041° E
           </div>
@@ -77,6 +81,11 @@ export function ConceptPage() {
             <p>{problem.text}</p>
           </article>
         ))}
+
+        <div className="concept-problem-mark">
+          <img src="/assets/logos/blue-b-monogram.png" alt="" />
+          <span>blue grid logic</span>
+        </div>
 
         <blockquote className="concept-quote-strip">
           “We are reclaiming the unused blue surfaces of our cities to create a

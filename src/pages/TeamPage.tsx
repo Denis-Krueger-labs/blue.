@@ -52,6 +52,13 @@ export function TeamPage() {
 
         <div className="team-hero-side">
           <p>EST. 2026</p>
+
+          <img
+            src="/assets/logos/blue-platform-logo.png"
+            alt="blue platform logo"
+            className="team-hero-logo"
+          />
+
           <span>
             Experimental digital architecture for modular floating event
             spaces.
@@ -105,12 +112,12 @@ export function TeamPage() {
         </div>
 
         <div className="team-carousel-window">
-          <div
-            className="team-carousel-track"
-            key={pageIndex}
-          >
+          <div className="team-carousel-track" key={pageIndex}>
             {visibleMembers.map((member, index) => (
-              <article className="team-slide-card" key={`${member.name}-${member.role}`}>
+              <article
+                className="team-slide-card"
+                key={`${member.name}-${member.role}`}
+              >
                 <div className="team-slide-photo">
                   {member.image ? (
                     <img src={member.image} alt={member.name} />

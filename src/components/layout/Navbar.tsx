@@ -1,24 +1,30 @@
+import { NavLink } from 'react-router-dom';
 import { mainNavigation } from '../../data/navigation';
 import { Logo } from '../brand/Logo';
 
 export function Navbar() {
   return (
     <header className="site-navbar">
-      <a href="/" className="navbar-brand" aria-label="blue homepage">
+      <NavLink to="/" className="navbar-brand" aria-label="blue homepage">
         <Logo />
-      </a>
+      </NavLink>
 
       <nav className="navbar-links" aria-label="Main navigation">
         {mainNavigation.map((item) => (
-          <a key={item.href} href={item.href}>
+          <NavLink
+            key={item.href}
+            to={item.href}
+            end={item.href === '/'}
+            className={({ isActive }) => (isActive ? 'active' : undefined)}
+          >
             {item.label}
-          </a>
+          </NavLink>
         ))}
       </nav>
 
-      <a className="navbar-cta" href="/contact">
+      <NavLink className="navbar-cta" to="/contact">
         Start Project
-      </a>
+      </NavLink>
     </header>
   );
 }

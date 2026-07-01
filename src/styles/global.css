@@ -136,6 +136,16 @@ textarea {
   color: #00363a;
 }
 
+.navbar-links a.active,
+.footer-links a.active {
+  color: var(--aqua);
+}
+
+.navbar-links a.active:hover,
+.footer-links a.active:hover {
+  color: #00363a;
+}
+
 .navbar-cta {
   justify-self: end;
   border: 2px solid var(--border);
@@ -385,14 +395,14 @@ h1 span {
 .concept-research-hero {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  min-height: 620px;
+  min-height: 560px;
   border-bottom: 2px solid var(--border);
 }
 
 .concept-research-copy {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   padding: 4rem 2rem;
   border-right: 2px solid var(--border);
 }
@@ -412,8 +422,8 @@ h1 span {
 }
 
 .concept-research-copy h1 {
-  max-width: 980px;
-  font-size: clamp(3.5rem, 8.5vw, 7rem);
+  max-width: 1080px;
+  font-size: clamp(3.2rem, 7vw, 6.4rem);
   line-height: 0.9;
   letter-spacing: -0.07em;
   color: var(--text);
@@ -464,6 +474,24 @@ h1 span {
   font-weight: 900;
   letter-spacing: 0.08em;
 }
+.concept-water-grid-logo {
+  position: relative;
+  z-index: 1;
+  width: min(360px, 76%);
+  align-self: center;
+  justify-self: center;
+  margin-block: auto;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 34px rgba(0, 238, 252, 0.32));
+}
+
+.concept-water-grid-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
 
 .concept-problem-grid {
   display: grid;
@@ -472,6 +500,8 @@ h1 span {
 }
 
 .concept-problem-label {
+  display: flex;
+  align-items: center;
   padding: 2rem;
   border-right: 2px solid var(--border);
   background: var(--surface);
@@ -481,9 +511,11 @@ h1 span {
   position: sticky;
   top: 6rem;
   margin: 0;
+  max-width: 560px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  font-size: clamp(1.35rem, 2.2vw, 2.15rem);
+  line-height: 1.15;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -518,6 +550,40 @@ h1 span {
   color: var(--muted);
   line-height: 1.7;
 }
+.concept-problem-mark {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding: 2rem;
+  border-right: 2px solid var(--border);
+  background:
+    linear-gradient(rgba(226, 226, 226, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(226, 226, 226, 0.04) 1px, transparent 1px),
+    var(--surface-dark);
+  background-size: 36px 36px;
+}
+
+.concept-problem-mark img {
+  width: clamp(6rem, 10vw, 9rem);
+  height: clamp(6rem, 10vw, 9rem);
+  object-fit: contain;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 22px rgba(0, 238, 252, 0.2));
+}
+
+.concept-problem-mark span {
+  max-width: 420px;
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(1.4rem, 2.3vw, 2.2rem);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 
 .concept-quote-strip {
   grid-column: 2 / 4;
@@ -1711,7 +1777,9 @@ h1 span {
 }
 
 .location-feature-content:hover,
-.location-compact-content:hover {
+.location-compact-content:hover,
+.location-feature-card:hover .location-feature-content,
+.location-compact-card:hover .location-compact-content {
   background: var(--aqua);
   color: #00363a;
 }
@@ -1747,6 +1815,16 @@ h1 span {
   font-size: 1.1rem;
   line-height: 1.6;
 }
+.location-feature-content:hover p,
+.location-compact-content:hover p,
+.location-feature-card:hover .location-feature-content p,
+.location-compact-card:hover .location-compact-content p,
+.location-feature-content:hover .location-tags span,
+.location-feature-card:hover .location-tags span {
+  color: #00363a;
+  border-color: #00363a;
+}
+
 
 .location-tags {
   display: flex;
@@ -1969,11 +2047,19 @@ h1 span {
 .team-hero-side {
   display: grid;
   place-items: center;
+  gap: 1.5rem;
   padding: 3rem;
   text-align: center;
   background:
     radial-gradient(circle at center, rgba(0, 238, 252, 0.16), transparent 38%),
     #051520;
+}
+
+.team-hero-logo {
+  width: min(360px, 72%);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 34px rgba(0, 238, 252, 0.32));
 }
 
 .team-hero-side p {
@@ -3165,11 +3251,35 @@ h1 span {
 
 @media (max-width: 900px) {
   .site-navbar {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+    padding: 1rem;
   }
 
   .navbar-links {
+    display: flex;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+    scrollbar-width: thin;
+  }
+
+  .navbar-links a {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.45rem;
+  }
+
+  .navbar-cta {
     display: none;
+  }
+
+  .navbar-links {
+    gap: 0.35rem;
+  }
+
+  .navbar-links a {
+    font-size: 0.6rem;
   }
 
   .home-hero-bottom,
@@ -3232,8 +3342,19 @@ h1 span {
     min-height: 280px;
   }
 
+  .concept-water-grid-logo,
+  .team-hero-logo {
+    width: min(260px, 62%);
+  }
+
   .concept-problem-card,
   .concept-module-specs {
+    border-right: 0;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .concept-problem-mark {
+    min-height: 220px;
     border-right: 0;
     border-bottom: 2px solid var(--border);
   }
@@ -3388,6 +3509,14 @@ h1 span {
     display: none;
   }
 
+  .navbar-links {
+    gap: 0.35rem;
+  }
+
+  .navbar-links a {
+    font-size: 0.6rem;
+  }
+
   .logo-icon {
     width: 2rem;
     height: 2rem;
@@ -3410,6 +3539,16 @@ h1 span {
     width: 100%;
     text-align: center;
   }
+
+  .concept-problem-mark {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .concept-problem-mark span {
+    font-size: clamp(1.2rem, 6vw, 1.8rem);
+  }
+
 
   .team-carousel-track {
     grid-template-columns: 1fr;
