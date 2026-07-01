@@ -1,177 +1,203 @@
-import { InfoCard } from '../components/ui/InfoCard';
-import { Marquee } from '../components/ui/Marquee';
-import { SectionLabel } from '../components/ui/SectionLabel';
-
-const platformCards = [
+const platformPreviewCards = [
   {
     title: 'Modular Platforms',
-    text: 'Floating platform modules can be combined into stages, VIP zones, walkways, and event areas.',
+    image: '/assets/images/float-piece.jpg',
+    text: 'Flexible platform pieces for stages, lounges, walkways, and temporary event spaces.',
   },
   {
     title: 'Safe Event Spaces',
-    text: 'The concept includes stable structures, clear access routes, and safety planning for visitors, crews, and equipment.',
+    image: '/assets/images/float-construction.jpg',
+    text: 'A concept focused on stable layouts, access routes, and clear visitor flow on water.',
   },
   {
     title: 'Flexible Locations',
-    text: 'blue could work at harbors, lakes, rivers, island coastlines, and other waterfront festival settings.',
+    image: '/assets/images/float-harbour.jpg',
+    text: 'Designed for harbors, lakes, rivers, coastlines, and festival waterfronts.',
   },
 ];
 
 const processSteps = [
   {
-    title: 'Choose a waterfront',
-    text: 'Pick a lake, harbor, coastline, river, or festival location where water becomes part of the event.',
+    number: '01',
+    title: 'Choose location',
+    text: 'Identify the waterway: harbor, lake, river, coast, or waterfront festival area.',
   },
   {
-    title: 'Configure the platform',
-    text: 'Combine modules for a stage, audience area, backstage zone, lounge, or walkway.',
+    number: '02',
+    title: 'Configure platform',
+    text: 'Select the modules needed for stage size, access paths, lounges, viewing areas, and backstage flow.',
   },
   {
-    title: 'Launch the event',
-    text: 'Create a temporary venue on water for music, culture, and shared experiences.',
+    number: '03',
+    title: 'Launch event',
+    text: 'The floating layout becomes a temporary venue for music, culture, and waterfront experiences.',
   },
 ];
 
-const locations = [
+const locationTilesTop = [
   'Los Angeles Coast',
   'New York Harbor',
   'Miami Bay',
   'Island Nations',
-  'Lakes',
-  'Rivers',
-  'Festival Waterfronts',
+];
+
+const locationTilesBottom = ['Lakes', 'Rivers', 'Festival Waterfronts'];
+
+const matterPoints = [
+  'Minimal permanent land footprint.',
+  'Flexible layouts for different event formats.',
+  'Water, skyline, and reflections become part of the event identity.',
+  'Modular concept scales from small cultural formats to larger festival settings.',
 ];
 
 export function HomePage() {
   return (
     <main>
-      <section className="hero-grid">
-        <div className="hero-copy">
-          <SectionLabel>The next stage is liquid</SectionLabel>
+      <section className="home-liquid-hero">
+        <div className="home-liquid-copy">
+          <p className="eyebrow">The next stage is liquid</p>
 
           <h1>
             Turn the <span>water</span> into the main stage.
           </h1>
 
-          <p className="hero-text">
-            blue is a concept for modular floating stages and event spaces that
+          <p>
+            blue. is a concept for modular floating stages and event spaces that
             bring festivals, concerts, and waterfront events onto the water.
           </p>
 
-          <div className="button-row">
-            <a href="/concept" className="button button-primary">
-              Explore Concept
-            </a>
-            <a href="/platforms" className="button button-secondary">
-              See Platforms
-            </a>
+          <div className="home-liquid-actions">
+            <a href="/concept">Explore concept</a>
+            <a href="/platforms">See platforms</a>
           </div>
         </div>
 
-        <div className="hero-visual">
-          <div className="grid-overlay" />
+        <div className="home-liquid-visual">
+          <img
+            src="/assets/images/float-dj.jpg"
+            alt="Floating stage with DJ setup on water at night"
+          />
         </div>
       </section>
 
-      <Marquee
-        items={[
-          'The next stage is liquid',
-          'Where land ends, blue begins',
-          'Floating stages for festival futures',
-        ]}
-      />
+      <div className="home-marquee" aria-hidden="true">
+        <div className="home-marquee-track">
+          <span>The next stage is liquid</span>
+          <span>///</span>
+          <span>Where land ends, blue begins</span>
+          <span>///</span>
+          <span>Floating event systems</span>
+          <span>///</span>
+          <span>The next stage is liquid</span>
+          <span>///</span>
+          <span>Where land ends, blue begins</span>
+          <span>///</span>
+          <span>Floating event systems</span>
+          <span>///</span>
+        </div>
+      </div>
 
-      <section className="split-section" id="concept">
-        <div className="section-title-block">
+      <section className="home-definition-grid">
+        <div className="home-definition-title">
           <h2>What is blue.</h2>
         </div>
 
-        <div className="section-text-block">
-          <p className="big-statement">
-            blue turns water into{' '}
-            <span>temporary event space.</span> The concept uses modular floating
-            platforms to create stages, lounges, walkways, and gathering areas
-            for festivals and waterfront events.
+        <div className="home-definition-copy">
+          <p>
+            blue turns water into <span>temporary event space.</span> The
+            concept uses modular floating platforms to create stages, lounges,
+            walkways, and gathering areas for festivals and waterfront events.
           </p>
         </div>
       </section>
 
-      <section className="stack-section" id="platforms">
-        <div className="section-intro">
-          <SectionLabel>Platforms</SectionLabel>
+      <section className="home-platform-preview">
+        <div className="home-preview-header">
           <h2>Built for festivals on water</h2>
-          <p>
-            A modular concept for creating flexible event spaces on lakes,
-            harbors, rivers, and coastlines.
-          </p>
+          <p>Modular by structure. Atmospheric by design.</p>
         </div>
 
-        <div className="card-grid">
-          {platformCards.map((card) => (
-            <InfoCard key={card.title} title={card.title} text={card.text} />
-          ))}
-        </div>
-      </section>
+        <div className="home-preview-cards">
+          {platformPreviewCards.map((card) => (
+            <article className="home-preview-card" key={card.title}>
+              <div className="home-preview-image">
+                <img src={card.image} alt={card.title} />
+              </div>
 
-      <section className="split-section" id="how-it-works">
-        <div className="section-title-block">
-          <h2>How it works</h2>
-        </div>
-
-        <div className="process-list">
-          {processSteps.map((step, index) => (
-            <InfoCard
-              key={step.title}
-              index={`0${index + 1}`}
-              title={step.title}
-              text={step.text}
-            />
-          ))}
-        </div>
-      </section>
-
-      <section className="stack-section" id="locations">
-        <div className="section-intro">
-          <SectionLabel>Locations</SectionLabel>
-          <h2>Where it could happen</h2>
-          <p>
-            blue is designed for places where water is part of the identity, and
-            land is limited, expensive, or simply not enough.
-          </p>
-        </div>
-
-        <div className="location-grid">
-          {locations.map((location) => (
-            <article className="location-card" key={location}>
-              {location}
+              <div className="home-preview-content">
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+              </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="split-section" id="why-it-matters">
-        <div className="section-title-block">
-          <h2>Why it matters</h2>
+      <section className="home-steps-grid">
+        <div className="home-steps-title">
+          <h2>How it works</h2>
         </div>
 
-        <div className="section-text-block">
-          <p className="big-statement">
-            Festivals need space, atmosphere, and unforgettable settings. blue
-            explores how unused water surfaces could become temporary event
-            spaces.
-          </p>
+        <div className="home-steps-list">
+          {processSteps.map((step) => (
+            <article className="home-step" key={step.title}>
+              <div className="home-step-number">{step.number}</div>
+
+              <div className="home-step-content">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="cta-section" id="contact">
-        <h2>Ready to imagine your festival on water?</h2>
-        <div className="button-row center">
-          <a href="/contact" className="button button-primary">
-            Start Project
-          </a>
-          <a href="/contact" className="button button-secondary">
-            Contact blue
-          </a>
+      <section className="home-location-tiles">
+        <div className="home-location-header">
+          <h2>Where it could happen</h2>
+        </div>
+
+        <div className="home-location-grid">
+          {locationTilesTop.map((location) => (
+            <a href="/locations" className="home-location-tile" key={location}>
+              {location}
+            </a>
+          ))}
+        </div>
+
+        <div className="home-location-grid compact">
+          {locationTilesBottom.map((location) => (
+            <a href="/locations" className="home-location-tile" key={location}>
+              {location}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="home-matters-grid">
+        <div className="home-matters-label">
+          <h2>Why it matters</h2>
+        </div>
+
+        <div className="home-matters-copy">
+          <h3>Redefining the boundaries of live events.</h3>
+
+          <ul>
+            {matterPoints.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="home-final-cta">
+        <div className="home-final-cta-content">
+          <h2>Ready to imagine your festival on water?</h2>
+
+          <div className="home-final-cta-actions">
+            <a href="/contact">Start project</a>
+            <a href="/contact">Contact blue</a>
+          </div>
         </div>
       </section>
     </main>
