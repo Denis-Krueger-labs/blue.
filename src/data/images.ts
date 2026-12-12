@@ -1,8 +1,42 @@
-export const images = {
-  hero: '/assets/images/float-dj.jpg',
-  party: '/assets/images/float-party.jpg',
-  harbour: '/assets/images/float-harbour.jpg',
-  construction: '/assets/images/float-construction.jpg',
-  platformDetail: '/assets/images/float-piece.jpg',
-  platformDetailAlt: '/assets/images/float-piece-02.jpg',
-};
+// Bildpositionen sind dauerhaft nummeriert. src leer = Textplatzhalter.
+// Beispiel: src: '/assets/images/01.jpg', alt: 'Beschreibung des Motivs'
+type ImageEntry = { label: string; src: string; alt: string };
+export const imageSlots = {
+  "01": { label: "Startseite – Titelbild", src: "", alt: "" },
+  "02": { label: "Startseite – Module", src: "", alt: "" },
+  "03": { label: "Startseite – Aufbau", src: "", alt: "" },
+  "04": { label: "Startseite – Einsatzmöglichkeiten", src: "", alt: "" },
+  "05": { label: "Konzept – Warum Wasser?", src: "", alt: "" },
+  "06": { label: "Plattformen – Bühne", src: "", alt: "" },
+  "07": { label: "Plattformen – Lounge und VIP", src: "", alt: "" },
+  "08": { label: "Plattformen – Laufwege", src: "", alt: "" },
+  "09": { label: "Plattformen – Backstage", src: "", alt: "" },
+  "10": { label: "Plattformen – Publikum", src: "", alt: "" },
+  "11": { label: "Plattformen – Individuelle Anordnungen", src: "", alt: "" },
+  "12": { label: "Plattformen – Aufbau und Sicherheit", src: "", alt: "" },
+  "13": { label: "Leistungen – Anlieferung", src: "", alt: "" },
+  "14": { label: "Leistungen – Auf- und Abbau", src: "", alt: "" },
+  "15": { label: "Leistungen – Genehmigung", src: "", alt: "" },
+  "16": { label: "Leistungen – Planung", src: "", alt: "" },
+  "17": { label: "Leistungen – Künstler", src: "", alt: "" },
+  "18": { label: "Leistungen – Ausschank", src: "", alt: "" },
+  "27": { label: "Kontakt – Titelbild", src: "", alt: "" },
+  "28": { label: "Bildnachweise – Bühnenbild", src: "", alt: "" },
+  "29": { label: "Bildnachweise – Plattformbild", src: "", alt: "" },
+  "30": { label: "404 – Titelbild", src: "", alt: "" },
+  "31": { label: "404 – Radarbild", src: "", alt: "" },
+  "team-01": { label: "Team – Porträt 01", src: "/assets/images/team/team-01.webp", alt: "Porträt Teammitglied 01" },
+  "team-02": { label: "Team – Porträt 02", src: "/assets/images/team/team-02.webp", alt: "Porträt Teammitglied 02" },
+  "team-03": { label: "Team – Porträt 03", src: "/assets/images/team/team-03.webp", alt: "Porträt Teammitglied 03" },
+  "team-04": { label: "Team – Porträt 04", src: "/assets/images/team/team-04.webp", alt: "Porträt Teammitglied 04" },
+  "team-05": { label: "Team – Porträt 05", src: "/assets/images/team/team-05.webp", alt: "Porträt Teammitglied 05" },
+  "team-06": { label: "Team – Porträt 06", src: "/assets/images/team/team-06.webp", alt: "Porträt Teammitglied 06" },
+  "team-07": { label: "Team – Porträt 07", src: "/assets/images/team/team-07.webp", alt: "Porträt Teammitglied 07" },
+  "team-08": { label: "Team – Porträt 08", src: "/assets/images/team/team-08.webp", alt: "Porträt Teammitglied 08" },
+  "team-09": { label: "Team – Projektleitung und Marketing", src: "/assets/images/team/team-09.webp", alt: "Projektleitung und Marketing" },
+  "team-10": { label: "Team – Technik", src: "/assets/images/team/team-10.webp", alt: "Team Technik" },
+  "team-11": { label: "Team – Finanzen", src: "/assets/images/team/team-11.webp", alt: "Team Finanzen" },
+  "team-12": { label: "Team – Gesamtes Team", src: "/assets/images/team/team-12.webp", alt: "Das gesamte Team von blue." },
+} satisfies Record<string, ImageEntry>;
+
+export type ImageSlotId = keyof typeof imageSlots;

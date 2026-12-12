@@ -1,14 +1,8 @@
-type ImagePanelProps = {
-  src: string;
-  alt: string;
-  label?: string;
-};
+import { ImageSlot } from './ImageSlot';
+import type { ImageSlotId } from '../../data/images';
 
-export function ImagePanel({ src, alt, label }: ImagePanelProps) {
-  return (
-    <figure className="image-panel">
-      <img src={src} alt={alt} />
-      {label && <figcaption>{label}</figcaption>}
-    </figure>
-  );
+type ImagePanelProps = { id: ImageSlotId; label?: string };
+
+export function ImagePanel({ id, label }: ImagePanelProps) {
+  return <figure className="image-panel"><ImageSlot id={id} />{label && <figcaption>{label}</figcaption>}</figure>;
 }

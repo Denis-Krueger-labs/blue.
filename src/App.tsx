@@ -5,11 +5,13 @@ import { ConceptPage } from './pages/ConceptPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { LegalPage } from './pages/LegalPage';
-import { LocationsPage } from './pages/LocationsPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { ProjectPage } from './pages/ProjectPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PlatformsPage } from './pages/PlatformsPage';
 import { TeamPage } from './pages/TeamPage';
 import './styles/global.css';
+import './styles/rework.css';
 
 function App() {
   return (
@@ -20,7 +22,8 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/concept" element={<ConceptPage />} />
           <Route path="/platforms" element={<PlatformsPage />} />
-          <Route path="/locations" element={<LocationsPage />} />
+          <Route path="/leistungen" element={<ServicesPage />} />
+          <Route path="/projekt" element={<ProjectPage />} />
           <Route path="/team" element={<TeamPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/legal" element={<LegalPage />} />

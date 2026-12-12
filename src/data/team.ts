@@ -1,57 +1,81 @@
+import type { ImageSlotId } from './images';
+
+export type TeamDepartment = 'Projektleitung & Marketing' | 'Technik' | 'Finanzen';
+
 export type TeamMember = {
   name: string;
   role: string;
-  focus: string;
-  image?: string;
+  description?: string;
+  department: TeamDepartment;
+  imageId: ImageSlotId;
+  hotspot: { x: number; y: number; width: number; height: number };
 };
 
+// Hier Namen, Rolle, Bereich und optional description bearbeiten.
+// imageId verweist auf das Porträt in images.ts.
+// hotspot: Prozentwerte (linke obere Ecke, Breite, Höhe) im unveränderten Gruppenfoto.
+// Namen stammen aus den Originaldateinamen. Hotspot- und Bereichszuordnung bitte prüfen.
 export const teamMembers: TeamMember[] = [
   {
-    name: 'Team Member 01',
-    role: 'Concept',
-    focus:
-      'Explores the core idea behind blue., target users, use cases, and the festival-on-water concept.',
+    name: 'Anton Erb',
+    role: 'Finanzen',
+    department: 'Finanzen',
+    imageId: 'team-01',
+    hotspot: { x: 27.86, y: 35.25, width: 6.51, height: 6.64 },
   },
   {
-    name: 'Team Member 02',
-    role: 'Visual Design',
-    focus:
-      'Shapes the visual identity, moodboard direction, typography, color system, and page atmosphere.',
+    name: 'Benjamin Farnung',
+    role: 'Technik',
+    department: 'Technik',
+    imageId: 'team-02',
+    hotspot: { x: 71.88, y: 36.04, width: 8.20, height: 8.79 },
   },
   {
-    name: 'Team Member 03',
-    role: 'Interaction',
-    focus:
-      'Plans the page structure, navigation, content flow, and how users understand the concept.',
+    name: 'Eliah Köhler',
+    role: 'Finanzen',
+    department: 'Finanzen',
+    imageId: 'team-03',
+    hotspot: { x: 46.35, y: 34.86, width: 6.77, height: 6.93 },
   },
   {
-    name: 'Team Member 04',
-    role: 'Implementation',
-    focus:
-      'Builds the React prototype, shared components, layout system, and responsive page behavior.',
+    name: 'Lara Friedrich',
+    role: 'Projektleitung & Marketing',
+    department: 'Projektleitung & Marketing',
+    imageId: 'team-04',
+    hotspot: { x: 24.74, y: 42.09, width: 9.11, height: 8.11 },
   },
   {
-    name: 'Team Member 05',
-    role: 'Content',
-    focus:
-      'Works on page copy, concept explanation, project wording, and presentation-friendly structure.',
+    name: 'Marcel Wagenbrenner',
+    role: 'Technik',
+    department: 'Technik',
+    imageId: 'team-05',
+    hotspot: { x: 37.63, y: 37.21, width: 7.29, height: 7.42 },
   },
   {
-    name: 'Team Member 06',
-    role: 'Media / Assets',
-    focus:
-      'Collects, prepares, and integrates imagery, logo assets, and visual references for the website.',
+    name: 'Nico Günther',
+    role: 'Finanzen',
+    department: 'Finanzen',
+    imageId: 'team-06',
+    hotspot: { x: 62.50, y: 35.25, width: 6.77, height: 6.74 },
   },
   {
-    name: 'Team Member 07',
-    role: 'Documentation',
-    focus:
-      'Documents the project idea, design decisions, credits, legal placeholders, and development process.',
+    name: 'Patric Kuhn',
+    role: 'Projektleitung & Marketing',
+    department: 'Projektleitung & Marketing',
+    imageId: 'team-07',
+    hotspot: { x: 54.69, y: 37.11, width: 7.03, height: 7.32 },
   },
   {
-    name: 'Team Member 08',
-    role: 'Presentation',
-    focus:
-      'Prepares the final project framing, storytelling, and how blue. is explained to reviewers or visitors.',
+    name: 'Pia Spachmann',
+    role: 'Technik',
+    department: 'Technik',
+    imageId: 'team-08',
+    hotspot: { x: 46.61, y: 44.04, width: 6.90, height: 7.42 },
   },
+];
+
+export const subteams: { title: TeamDepartment; imageId: ImageSlotId }[] = [
+  { title: 'Projektleitung & Marketing', imageId: 'team-09' },
+  { title: 'Technik', imageId: 'team-10' },
+  { title: 'Finanzen', imageId: 'team-11' },
 ];

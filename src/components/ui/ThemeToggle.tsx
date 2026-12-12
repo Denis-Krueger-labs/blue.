@@ -31,11 +31,11 @@ export function ThemeToggle() {
   return (
     <div className="theme-toggle">
       <div className="theme-toggle-copy">
-        <span className="theme-toggle-label">Interface Mode</span>
-        <span className="theme-toggle-state">{isLight ? 'Light Grid' : 'Dark Grid'}</span>
+        <span className="theme-toggle-label">Darstellung</span>
+        <span className="theme-toggle-state">{isLight ? 'Hell' : 'Dunkel'}</span>
       </div>
 
-      <label className="theme-orbit-toggle" aria-label="Switch between dark and light theme">
+      <label className="theme-orbit-toggle" aria-label="Zwischen heller und dunkler Darstellung wechseln">
         <input
           className="theme-orbit-input"
           type="checkbox"

@@ -1,186 +1,123 @@
-import { useState } from 'react';
-import { teamMembers } from '../data/team';
-
-const explorationTopics = [
-  {
-    label: '01 / Structural clarity',
-    text: 'Testing how a strict grid can still feel flexible, expressive, and alive.',
-  },
-  {
-    label: '02 / Festival identity',
-    text: 'Building a visual language between academic presentation, waterfront events, and poster culture.',
-  },
-  {
-    label: '03 / Human scale',
-    text: 'Showing that even a technical concept needs people, atmosphere, and a clear story.',
-  },
-];
-
-const membersPerPage = 4;
+import { useMemo, useState } from 'react';
+import { ImageSlot } from '../components/ui/ImageSlot';
+import { teamMembers, subteams } from '../data/team';
+import '../styles/team-photos.css';
 
 export function TeamPage() {
-  const [pageIndex, setPageIndex] = useState(0);
-
-  const totalPages = Math.ceil(teamMembers.length / membersPerPage);
-
-  const visibleMembers = teamMembers.slice(
-    pageIndex * membersPerPage,
-    pageIndex * membersPerPage + membersPerPage,
+  const [activeImageId, setActiveImageId] = useState(teamMembers[0].imageId);
+  const activeMember = useMemo(
+    () => teamMembers.find((member) => member.imageId === activeImageId) ?? teamMembers[0],
+    [activeImageId],
   );
 
-  function showPreviousMembers() {
-    setPageIndex((currentPage) =>
-      currentPage === 0 ? totalPages - 1 : currentPage - 1,
-    );
-  }
-
-  function showNextMembers() {
-    setPageIndex((currentPage) =>
-      currentPage === totalPages - 1 ? 0 : currentPage + 1,
-    );
-  }
-
   return (
-    <main>
+    <main className="blue-team-page">
       <section className="team-command-hero">
         <div className="team-hero-main">
-          <p className="eyebrow">About the collective</p>
-          <h1>
-            The people behind <span>blue.</span>
-          </h1>
+          <p className="eyebrow">Über uns</p>
+          <h1>Die Menschen hinter <span>blue.</span></h1>
         </div>
-
         <div className="team-hero-side">
-          <p>EST. 2026</p>
-
-          <img
-            src="/assets/logos/blue-platform-logo.png"
-            alt="blue platform logo"
-            className="team-hero-logo"
-          />
-
-          <span>
-            Experimental digital architecture for modular floating event
-            spaces.
-          </span>
+          <p>SEIT 2026</p>
+          <img src="/assets/logos/blue-platform-logo.png" alt="blue. Plattformlogo" className="team-hero-logo" />
+          <span>Ein Team. Eine Idee. Neue Räume auf dem Wasser.</span>
         </div>
       </section>
 
-      <section className="team-intro-grid">
-        <div className="team-intro-title">
-          <h2>
-            A university <br />
-            project.
-          </h2>
-        </div>
+      <section className="blue-team-section" aria-labelledby="team-members-title">
+        <header className="blue-team-heading">
+          <p className="eyebrow">01 / Das Projektteam</p>
+          <h2 id="team-members-title">Das Team im Überblick.</h2>
+          <p>Fahre mit der Maus über einen Kopf im Gruppenfoto oder tippe darauf, um Porträt und Rolle anzuzeigen.</p>
+        </header>
 
-        <div className="team-intro-copy">
-          <p>
-            blue. started as a concept for modular floating stages and event
-            spaces. The project explores how a website can make a fictional
-            idea feel structured, atmospheric, and presentation-ready.
-          </p>
-
-          <p>
-            The visual direction combines hard grids, editorial brutalism,
-            waterfront imagery, and festival energy. The result should feel less
-            like a corporate brochure and more like an experimental concept
-            archive.
-          </p>
-        </div>
-      </section>
-
-      <section className="team-carousel-section">
-        <div className="team-carousel-header">
-          <div>
-            <p className="eyebrow">The core collective</p>
-            <h2>Team members</h2>
+        <div className="blue-team-interactive">
+          <div className="blue-team-group-shell">
+            <div className="blue-team-main-photo">
+              <ImageSlot id="team-12" />
+              <div className="blue-team-hotspots">
+                {teamMembers.map((member, index) => {
+                  const active = member.imageId === activeMember.imageId;
+                  return (
+                    <button
+                      key={member.imageId}
+                      type="button"
+                      className={`blue-team-hotspot${active ? ' is-active' : ''}`}
+                      style={{
+                        left: `${member.hotspot.x}%`,
+                        top: `${member.hotspot.y}%`,
+                        width: `${member.hotspot.width}%`,
+                        height: `${member.hotspot.height}%`,
+                      }}
+                      onMouseEnter={() => setActiveImageId(member.imageId)}
+                      onFocus={() => setActiveImageId(member.imageId)}
+                      onClick={() => setActiveImageId(member.imageId)}
+                      aria-pressed={active}
+                      aria-label={`${member.name}: ${member.role}`}
+                    >
+                      <span className="blue-team-hotspot-number">{String(index + 1).padStart(2, '0')}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
-          <div className="team-carousel-controls">
-            <button type="button" onClick={showPreviousMembers}>
-              ← Prev
-            </button>
-            <span>
-              {String(pageIndex + 1).padStart(2, '0')} /{' '}
-              {String(totalPages).padStart(2, '0')}
-            </span>
-            <button type="button" onClick={showNextMembers}>
-              Next →
-            </button>
-          </div>
-        </div>
-
-        <div className="team-carousel-window">
-          <div className="team-carousel-track" key={pageIndex}>
-            {visibleMembers.map((member, index) => (
-              <article
-                className="team-slide-card"
-                key={`${member.name}-${member.role}`}
-              >
-                <div className="team-slide-photo">
-                  {member.image ? (
-                    <img src={member.image} alt={member.name} />
-                  ) : (
-                    <span>Photo</span>
-                  )}
-                </div>
-
-                <div className="team-slide-content">
-                  <p>{member.role}</p>
-                  <h3>{member.name}</h3>
-                  <span>
-                    {String(pageIndex * membersPerPage + index + 1).padStart(
-                      2,
-                      '0',
-                    )}
-                  </span>
-                </div>
-
-                <div className="team-slide-focus">
-                  <i />
-                  <p>{member.focus}</p>
-                </div>
-              </article>
-            ))}
-          </div>
+          <aside className="blue-team-spotlight">
+            <div className="blue-team-spotlight-image">
+              <ImageSlot id={activeMember.imageId} />
+            </div>
+            <div className="blue-team-spotlight-copy" aria-live="polite">
+              <span className="blue-team-index">Auswahl {String(teamMembers.findIndex((member) => member.imageId === activeMember.imageId) + 1).padStart(2, '0')}</span>
+              <h3>{activeMember.name}</h3>
+              <p className="blue-team-role">{activeMember.role}</p>
+              <p className="blue-team-department">Bereich: {activeMember.department}</p>
+              {activeMember.description && <p className="blue-team-note">{activeMember.description}</p>}
+            </div>
+            <div className="blue-team-quick-select" role="group" aria-label="Teammitglieder auswählen">
+              {teamMembers.map((member, index) => {
+                const active = member.imageId === activeMember.imageId;
+                return (
+                  <button
+                    key={member.imageId}
+                    type="button"
+                    className={`blue-team-chip${active ? ' is-active' : ''}`}
+                    aria-pressed={active}
+                    onMouseEnter={() => setActiveImageId(member.imageId)}
+                    onFocus={() => setActiveImageId(member.imageId)}
+                    onClick={() => setActiveImageId(member.imageId)}
+                  >
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    {member.name}
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
         </div>
       </section>
 
-      <section className="team-explore-section">
-        <div className="team-explore-copy">
-          <h2>
-            What we <br />
-            wanted to <br />
-            explore.
-          </h2>
-
-          <div className="team-explore-topics">
-            {explorationTopics.map((topic) => (
-              <article key={topic.label}>
-                <h3>{topic.label}</h3>
-                <p>{topic.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        <div className="team-render-panel">
-          <img
-            src="/assets/logos/blue-platform-logo.png"
-            alt=""
-            className="team-render-logo"
-          />
-
-          <div className="team-render-label">
-            <p>Render: platform_v04.blue</p>
-          </div>
+      <section className="blue-team-section" aria-labelledby="team-groups-title">
+        <header className="blue-team-heading">
+          <p className="eyebrow">02 / Unsere Bereiche</p>
+          <h2 id="team-groups-title">Drei Teams. Ein Projekt.</h2>
+        </header>
+        <div className="blue-team-groups">
+          {subteams.map((team) => (
+            <article className="blue-team-group" key={team.imageId}>
+              <div className="blue-team-group-photo"><ImageSlot id={team.imageId} /></div>
+              <div className="blue-team-group-copy">
+                <h3>{team.title}</h3>
+                <p>{teamMembers.filter((member) => member.department === team.title).length} Mitglieder</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
       <section className="team-cta-strip">
-        <h2>Join the collective.</h2>
-        <a href="/contact">Submit project note</a>
+        <h2>Mit uns ins Gespräch kommen.</h2>
+        <a href="/contact">Kontakt aufnehmen</a>
       </section>
     </main>
   );

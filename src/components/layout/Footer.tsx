@@ -9,12 +9,11 @@ export function Footer() {
         <div className="footer-brand">
           <Logo />
           <p>
-            A university concept project for modular floating stages and event
-            spaces.
+            Ein Hochschulkonzept für modulare schwimmende Bühnen und Veranstaltungsflächen.
           </p>
         </div>
 
-        <nav className="footer-links" aria-label="Footer navigation">
+        <nav className="footer-links" aria-label="Fußnavigation">
           {footerNavigation.map((item) => (
             <a key={item.href} href={item.href}>
               {item.label}
@@ -25,7 +24,7 @@ export function Footer() {
         <ThemeToggle />
       </div>
 
-      <p className="footer-tagline">Where land ends, blue begins.</p>
+      <p className="footer-tagline">Wo das Land endet, beginnt blue.</p>
     </footer>
   );
 }

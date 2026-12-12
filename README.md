@@ -1,241 +1,99 @@
 # blue.
 
-**blue.** is a university web design concept for modular floating stages and temporary event spaces.
+**blue.** ist ein Hochschulkonzept für modulare schwimmende Bühnen und temporäre Veranstaltungsflächen. Das Projekt untersucht, wie Wasserflächen für Festivals, Konzerte, Lounges, Laufwege und Kulturveranstaltungen genutzt werden könnten.
 
-It explores a simple idea:
+> Projektstatus: fiktiver studentischer Prototyp. Kein geprüftes Ingenieurprodukt und kein kommerzielles Leistungsangebot.
 
-> What if water was not only the background of an event, but part of the venue itself?
-
-The project imagines modular floating platforms that can become stages, walkways, lounges, viewing decks, backstage areas, or temporary cultural spaces for festivals, concerts, waterfront events, and city culture formats.
-
-> **Project status:** fictional / academic concept prototype.  
-> blue. is not a real engineering product, commercial service, or deployable event system.
-
----
-
-## Concept
-
-Land is limited. Events need space. Waterfront cities often have strong identities connected to rivers, harbors, lakes, coasts, and bays.
-
-blue. asks how these water surfaces could be used as temporary event spaces without permanently taking over more land.
-
-The website presents the concept through:
-
-- a strong editorial landing page
-- a concept page explaining the idea and problem
-- modular platform cards
-- possible waterfront locations
-- a team / collective page
-- a static contact interface
-- legal, privacy, and credits documentation
-- a custom 404 page
-- a footer theme switch for dark and light mode
-
----
-
-## Design Direction
-
-The visual style is **Editorial Festival Brutalism**.
-
-The design combines:
-
-- dark high-contrast layouts
-- huge uppercase typography
-- hard grid lines
-- cyan / aqua highlights
-- coral accents
-- brutalist buttons
-- monochrome images with hover color reveals
-- technical labels and interface-like details
-- event poster energy
-- a fictional “floating system” identity
-
-The goal was to avoid a generic corporate startup look.  
-blue. should feel like an experimental event concept archive, somewhere between a festival poster, a design system, and a speculative infrastructure project.
-
----
-
-## Tech Stack
-
-- React
-- TypeScript
-- Vite
-- React Router
-- CSS
-
----
-
-## Project Structure
-
-```text
-src/
-├─ components/
-│  ├─ brand/
-│  │  └─ Logo.tsx
-│  ├─ layout/
-│  │  ├─ Footer.tsx
-│  │  ├─ Navbar.tsx
-│  │  └─ PageShell.tsx
-│  └─ ui/
-│     ├─ ImagePanel.tsx
-│     ├─ InfoCard.tsx
-│     ├─ Marquee.tsx
-│     ├─ SectionLabel.tsx
-│     └─ ThemeToggle.tsx
-├─ data/
-│  ├─ images.ts
-│  ├─ navigation.ts
-│  └─ team.ts
-├─ pages/
-│  ├─ ConceptPage.tsx
-│  ├─ ContactPage.tsx
-│  ├─ HomePage.tsx
-│  ├─ LegalPage.tsx
-│  ├─ LocationsPage.tsx
-│  ├─ NotFoundPage.tsx
-│  ├─ PlatformsPage.tsx
-│  └─ TeamPage.tsx
-├─ styles/
-│  └─ global.css
-├─ App.tsx
-└─ main.tsx
-```
-
----
-
-## Pages
-
-| Route | Purpose |
-| --- | --- |
-| `/` | Landing page and project overview |
-| `/concept` | Explanation of the blue. concept |
-| `/platforms` | Modular floating platform system |
-| `/locations` | Possible waterfront locations |
-| `/team` | Team / collective page with carousel |
-| `/contact` | Static contact interface prototype |
-| `/legal` | Impressum, Datenschutz, and credits |
-| `*` | Custom 404 page |
-
----
-
-## Features
-
-### Brutalist Navigation
-
-The navigation uses a custom brand logo, active route highlighting, and a brutalist animated CTA button.
-
-### Theme Switch
-
-The footer includes a dark / light interface mode switch.
-
-The selected theme is saved in `localStorage`, so the chosen mode remains active after reloading the page.
-
-### Team Carousel
-
-The team page is built to handle eight team members and can be expanded later when actual names, roles, and photos are available.
-
-### Asset-Based Visual System
-
-Images and logos are stored under:
-
-```text
-public/assets/
-├─ images/
-└─ logos/
-```
-
-Important assets:
-
-```text
-public/assets/logos/blue-platform-logo.png
-public/assets/logos/blue-b-monogram.png
-```
-
----
-
-## Getting Started
-
-Install dependencies:
+## Lokale Entwicklung
 
 ```bash
-npm install
-```
-
-Start the development server:
-
-```bash
+npm ci
 npm run dev
-```
-
-Build the project:
-
-```bash
+npm run lint
 npm run build
-```
-
-Preview the production build:
-
-```bash
 npm run preview
 ```
 
----
+React, TypeScript, Vite, React Router und CSS. Die bestehenden Abhängigkeiten wurden nicht erweitert.
 
-## Development Notes
+## Seiten
 
-This project was built as a polished frontend prototype. Many elements are intentionally static and concept-driven.
+| Route | Inhalt |
+| --- | --- |
+| `/` | Startseite |
+| `/concept` | Konzept und Einsatzmöglichkeiten |
+| `/platforms` | Plattformen mit schematischen Modulgrößen und Bildern |
+| `/leistungen` | Anlieferung, Auf- und Abbau, Genehmigung, Planung, Künstler und Ausschank |
+| `/projekt` | Projektkonfigurator mit E-Mail-Vorschau |
+| `/team` | Teamübersicht |
+| `/contact` | Direktkontakt per E-Mail |
+| `/legal` | Impressum, Datenschutz und Bildnachweise |
+| `*` | Eigene 404-Seite |
 
-Examples:
+Die englischen bestehenden Routen bleiben für vorhandene Links erhalten. Die Standortseite wurde entfernt.
 
-- The contact form does not submit data.
-- The platform specifications are fictional concept values.
-- The locations are example use cases.
-- The legal page contains placeholder information that must be replaced before any real publication.
-- The team page uses placeholder members until real names and images are known.
+## Projektkonfigurator
 
----
+- Veranstaltung: privat oder öffentlich; Veranstaltungsname.
+- Größe: 1, 2, 4, 6 oder 8 Module.
+- Zusatzoptionen: Wetterschutz, Sichtschutz, Ticketing, Toiletten, Sitzflächen, Bühne, Ton- und Lichttechnik sowie Sonstiges mit Freitext.
+- Live-Vorschau von Betreff und Nachricht.
+- Kopieren in die Zwischenablage oder Öffnen des E-Mail-Programms über `mailto:`.
 
-## Legal / Privacy Note
+Die Anfrage wird ausschließlich im Browser vorbereitet. Es gibt keine API, keinen E-Mail-Versanddienst, kein Backend und keine Speicherung der Konfigurationsdaten. Die Adresse wird zentral in `src/data/contact.ts` gepflegt. Die Funktionen zur E-Mail-Erstellung und Validierung liegen in `src/data/project.ts`.
 
-This is a student concept prototype.
+## Gestaltung
 
-Before publishing the site publicly or submitting it as an official project page, replace all placeholder legal information in:
+Editorial Festival Brutalism: klare Raster, große Typografie, Aqua- und Korallakzente, kontrastreiche Bildsprache und animierte Navigation. Die bestehende Gestaltung bleibt Grundlage des Projekts. Ergänzende Styles für die neuen Seiten befinden sich in `src/styles/rework.css`. Die Auswahl der hellen oder dunklen Darstellung wird weiterhin lokal gespeichert.
 
-```text
-src/pages/LegalPage.tsx
-```
+Die Bilder und Logos liegen unter `public/assets/`. `ModulePreview.tsx` stellt die beispielhaften Modulgrößen als schematische SVG-Draufsichten dar. Diese Skizzen sind nicht maßstabsgetreu und enthalten keine geprüften technischen Angaben.
 
-The Datenschutz section currently describes the prototype state and does not replace real legal review.
+## Vor der Veröffentlichung
 
----
+- Kontaktadresse in `src/data/contact.ts` bestätigen oder ersetzen.
+- Tatsächliche Teamnamen und Fotos ergänzen.
+- Bildrechte, Bildnachweise und rechtliche Platzhalter in `src/pages/LegalPage.tsx` prüfen.
+- Modulabmessungen, Anordnungen und Kapazitäten mit dem Team abstimmen.
+- Responsive Darstellung, Tastaturbedienung und E-Mail-Funktionen im Browser prüfen.
 
-## AI Usage Statement
+KI-Werkzeuge wurden zur Unterstützung von Konzeption, Texten, Gestaltung, Code und Dokumentation eingesetzt. Änderungen müssen vor Veröffentlichung im Projektkontext geprüft werden.
 
-AI tools were used to support ideation, copywriting, layout planning, component creation, CSS generation, debugging, and documentation.
+## Bildplatzhalter
 
-All generated content was reviewed, corrected, adapted, and integrated manually in the project context.
+Alle 31 Bildpositionen sind in `src/data/images.ts` nummeriert. Logos und SVG-Modulskizzen bleiben sichtbar. Die alten Bilddateien bleiben vorerst erhalten, werden aber nicht mehr als Inhaltsbilder angezeigt.
 
----
+Neue Bilder unter `public/assets/images/` ablegen und bei der passenden Nummer `src` (z. B. `/assets/images/01.jpg`) sowie `alt` setzen. Bei leerem `src` bleibt der Textplatzhalter sichtbar.
 
-## Status
-
-Current state:
-
-- React/Vite project initialized
-- routing implemented
-- shared layout components created
-- brand logo integrated
-- all major pages redesigned
-- responsive styling added
-- footer theme switch added
-- README rewritten
-- legal and credits page included
-
-Possible next steps:
-
-- replace placeholder legal data
-- add real team names and photos
-- review image licensing and credits
-- improve accessibility testing
-- add deployment configuration
-- do one final responsive QA pass
+| Nummer | Position |
+| --- | --- |
+| 01 | Startseite – Titelbild |
+| 02 | Startseite – Module |
+| 03 | Startseite – Aufbau |
+| 04 | Startseite – Einsatzmöglichkeiten |
+| 05 | Konzept – Warum Wasser? |
+| 06 | Plattformen – Bühne |
+| 07 | Plattformen – Lounge und VIP |
+| 08 | Plattformen – Laufwege |
+| 09 | Plattformen – Backstage |
+| 10 | Plattformen – Publikum |
+| 11 | Plattformen – Individuelle Anordnungen |
+| 12 | Plattformen – Aufbau und Sicherheit |
+| 13 | Leistungen – Anlieferung |
+| 14 | Leistungen – Auf- und Abbau |
+| 15 | Leistungen – Genehmigung |
+| 16 | Leistungen – Planung |
+| 17 | Leistungen – Künstler |
+| 18 | Leistungen – Ausschank |
+| 19 | Team – Mitglied 01 |
+| 20 | Team – Mitglied 02 |
+| 21 | Team – Mitglied 03 |
+| 22 | Team – Mitglied 04 |
+| 23 | Team – Mitglied 05 |
+| 24 | Team – Mitglied 06 |
+| 25 | Team – Mitglied 07 |
+| 26 | Team – Mitglied 08 |
+| 27 | Kontakt – Titelbild |
+| 28 | Bildnachweise – Bühnenbild |
+| 29 | Bildnachweise – Plattformbild |
+| 30 | 404 – Titelbild |
+| 31 | 404 – Radarbild |

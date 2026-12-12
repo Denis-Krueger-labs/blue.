@@ -4,16 +4,16 @@ export type NavigationItem = {
 };
 
 export const mainNavigation: NavigationItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'Concept', href: '/concept' },
-  { label: 'Platforms', href: '/platforms' },
-  { label: 'Locations', href: '/locations' },
+  { label: 'Startseite', href: '/' },
+  { label: 'Konzept', href: '/concept' },
+  { label: 'Plattformen', href: '/platforms' },
+  { label: 'Leistungen', href: '/leistungen' },
   { label: 'Team', href: '/team' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Kontakt', href: '/contact' },
 ];
 
 export const footerNavigation: NavigationItem[] = [
   { label: 'Impressum', href: '/legal#impressum' },
   { label: 'Datenschutz', href: '/legal#datenschutz' },
-  { label: 'Credits', href: '/legal#credits' },
+  { label: 'Bildnachweise', href: '/legal#credits' },
 ];

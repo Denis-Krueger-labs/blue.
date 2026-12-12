@@ -1,53 +1,39 @@
+import { ImageSlot } from '../components/ui/ImageSlot';
+import '../styles/home-definition.css';
 const platformPreviewCards = [
   {
-    title: 'Modular Platforms',
-    image: '/assets/images/float-piece.jpg',
-    text: 'Flexible platform pieces for stages, lounges, walkways, and temporary event spaces.',
+    title: 'Modulare Plattformen',
+    image: '02' as const,
+    text: 'Flexible Module für Bühnen, Lounges, Laufwege und Veranstaltungsflächen.',
   },
   {
-    title: 'Safe Event Spaces',
-    image: '/assets/images/float-construction.jpg',
-    text: 'A concept focused on stable layouts, access routes, and clear visitor flow on water.',
+    title: 'Aufbau vor Ort',
+    image: '03' as const,
+    text: 'Anlieferung, Montage und Abbau.',
   },
   {
-    title: 'Flexible Locations',
-    image: '/assets/images/float-harbour.jpg',
-    text: 'Designed for harbors, lakes, rivers, coastlines, and festival waterfronts.',
+    title: 'Private und öffentliche Events',
+    image: '04' as const,
+    text: 'Von der Hochzeit bis zum Festival.',
   },
 ];
 
 const processSteps = [
   {
     number: '01',
-    title: 'Choose location',
-    text: 'Identify the waterway: harbor, lake, river, coast, or waterfront festival area.',
+    title: 'Veranstaltung planen',
+    text: 'Veranstaltungsformat und Rahmenbedingungen festlegen.',
   },
   {
     number: '02',
-    title: 'Configure platform',
-    text: 'Select the modules needed for stage size, access paths, lounges, viewing areas, and backstage flow.',
+    title: 'Plattform konfigurieren',
+    text: 'Module und Zusatzausstattung passend zur Veranstaltung auswählen.',
   },
   {
     number: '03',
-    title: 'Launch event',
-    text: 'The floating layout becomes a temporary venue for music, culture, and waterfront experiences.',
+    title: 'Projekt anfragen',
+    text: 'Die Konfiguration als E-Mail-Anfrage an das Team weitergeben.',
   },
-];
-
-const locationTilesTop = [
-  'Los Angeles Coast',
-  'New York Harbor',
-  'Miami Bay',
-  'Island Nations',
-];
-
-const locationTilesBottom = ['Lakes', 'Rivers', 'Festival Waterfronts'];
-
-const matterPoints = [
-  'Minimal permanent land footprint.',
-  'Flexible layouts for different event formats.',
-  'Water, skyline, and reflections become part of the event identity.',
-  'Modular concept scales from small cultural formats to larger festival settings.',
 ];
 
 export function HomePage() {
@@ -55,73 +41,72 @@ export function HomePage() {
     <main>
       <section className="home-liquid-hero">
         <div className="home-liquid-copy">
-          <p className="eyebrow">The next stage is liquid</p>
+          <p className="eyebrow">Die nächste Bühne schwimmt</p>
 
           <h1>
-            Turn the <span>water</span> into the main stage.
+            Mach das <span>Wasser</span> zur Bühne.
           </h1>
 
           <p>
-            blue. is a concept for modular floating stages and event spaces that
-            bring festivals, concerts, and waterfront events onto the water.
+            Schwimmende Plattformen für private Feiern und öffentliche Events.
           </p>
 
           <div className="home-liquid-actions">
-            <a href="/concept">Explore concept</a>
-            <a href="/platforms">See platforms</a>
+            <a href="/concept">Konzept entdecken</a>
+            <a href="/platforms">Plattformen ansehen</a>
           </div>
         </div>
 
         <div className="home-liquid-visual">
-          <img
-            src="/assets/images/float-dj.jpg"
-            alt="Floating stage with DJ setup on water at night"
-          />
+          <ImageSlot id="01" />
         </div>
       </section>
 
       <div className="home-marquee" aria-hidden="true">
         <div className="home-marquee-track">
-          <span>The next stage is liquid</span>
+          <span>Die nächste Bühne schwimmt</span>
           <span>///</span>
-          <span>Where land ends, blue begins</span>
+          <span>Wo das Land endet, beginnt blue.</span>
           <span>///</span>
-          <span>Floating event systems</span>
+          <span>Veranstaltungen auf dem Wasser</span>
           <span>///</span>
-          <span>The next stage is liquid</span>
+          <span>Die nächste Bühne schwimmt</span>
           <span>///</span>
-          <span>Where land ends, blue begins</span>
+          <span>Wo das Land endet, beginnt blue.</span>
           <span>///</span>
-          <span>Floating event systems</span>
+          <span>Veranstaltungen auf dem Wasser</span>
           <span>///</span>
         </div>
       </div>
 
       <section className="home-definition-grid">
         <div className="home-definition-title">
-          <h2>What is blue.</h2>
+          <h2>Was ist blue?</h2>
         </div>
 
         <div className="home-definition-copy">
-          <p>
-            blue turns water into <span>temporary event space.</span> The
-            concept uses modular floating platforms to create stages, lounges,
-            walkways, and gathering areas for festivals and waterfront events.
+          <h3 className="home-definition-headline">
+            Neue Räume.<br />
+            <span>Auf dem Wasser.</span>
+          </h3>
+          <p className="home-definition-description">
+            Mit modularen, schwimmenden Plattformen entstehen Bühnen, Lounges
+            und Treffpunkte – für private Feiern, Konzerte und öffentliche Events.
           </p>
         </div>
       </section>
 
       <section className="home-platform-preview">
         <div className="home-preview-header">
-          <h2>Built for festivals on water</h2>
-          <p>Modular by structure. Atmospheric by design.</p>
+          <h2>Events auf dem Wasser</h2>
+          <p>Privat oder öffentlich.</p>
         </div>
 
         <div className="home-preview-cards">
           {platformPreviewCards.map((card) => (
             <article className="home-preview-card" key={card.title}>
               <div className="home-preview-image">
-                <img src={card.image} alt={card.title} />
+                <ImageSlot id={card.image} />
               </div>
 
               <div className="home-preview-content">
@@ -135,7 +120,7 @@ export function HomePage() {
 
       <section className="home-steps-grid">
         <div className="home-steps-title">
-          <h2>How it works</h2>
+          <h2>So funktioniert es</h2>
         </div>
 
         <div className="home-steps-list">
@@ -152,51 +137,14 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="home-location-tiles">
-        <div className="home-location-header">
-          <h2>Where it could happen</h2>
-        </div>
-
-        <div className="home-location-grid">
-          {locationTilesTop.map((location) => (
-            <a href="/locations" className="home-location-tile" key={location}>
-              {location}
-            </a>
-          ))}
-        </div>
-
-        <div className="home-location-grid compact">
-          {locationTilesBottom.map((location) => (
-            <a href="/locations" className="home-location-tile" key={location}>
-              {location}
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section className="home-matters-grid">
-        <div className="home-matters-label">
-          <h2>Why it matters</h2>
-        </div>
-
-        <div className="home-matters-copy">
-          <h3>Redefining the boundaries of live events.</h3>
-
-          <ul>
-            {matterPoints.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
 
       <section className="home-final-cta">
         <div className="home-final-cta-content">
-          <h2>Ready to imagine your festival on water?</h2>
+          <h2>Bereit für dein Event?</h2>
 
           <div className="home-final-cta-actions">
-            <a href="/contact">Start project</a>
-            <a href="/contact">Contact blue</a>
+            <a href="/projekt">Projekt anfragen</a>
+            <a href="/contact">Kontakt aufnehmen</a>
           </div>
         </div>
       </section>

@@ -1,20 +1,23 @@
+import { ImageSlot } from '../components/ui/ImageSlot';
+import { contactEmail } from '../data/contact';
+
 export function LegalPage() {
   return (
     <main className="legal-doc-page">
       <section className="legal-doc-hero">
-        <p className="eyebrow">Legal & Documentation</p>
+        <p className="eyebrow">Rechtliches und Dokumentation</p>
         <h1>
           Impressum. <br />
-          & Credits.
+          & Bildnachweise.
         </h1>
       </section>
 
       <div className="legal-doc-layout">
         <aside className="legal-doc-sidebar">
-          <nav aria-label="Documentation sections">
+          <nav aria-label="Dokumentationsabschnitte">
             <a href="#impressum">01. Impressum</a>
             <a href="#datenschutz">02. Datenschutz</a>
-            <a href="#credits">03. Credits</a>
+            <a href="#credits">03. Bildnachweise</a>
           </nav>
         </aside>
 
@@ -44,9 +47,9 @@ export function LegalPage() {
               <div>
                 <h3>Kontakt</h3>
                 <p>
-                  E-Mail: concept@blue-project.com
+                  E-Mail: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
                   <br />
-                  Website: blue. Projektprototype
+                  Website: blue. Projektprototyp
                 </p>
 
                 <h3>Hinweis zum Projektstatus</h3>
@@ -76,9 +79,7 @@ export function LegalPage() {
               <h3>Datenerfassung auf dieser Website</h3>
 
               <p>
-                <strong>Keine echte Datenerhebung im Prototyp:</strong> Das
-                Kontaktformular ist aktuell ein visuelles Beispiel. Es sendet
-                keine Nachrichten ab und speichert keine personenbezogenen Daten.
+                <strong>Projektkonfigurator:</strong> Eingaben werden lokal im Browser verarbeitet, um eine E-Mail vorzubereiten. Der Konfigurator übermittelt und speichert keine Eingaben auf einem Server.
               </p>
 
               <ul>
@@ -90,11 +91,9 @@ export function LegalPage() {
             </div>
 
             <div className="legal-text-block">
-              <h3>Kontaktformular</h3>
+              <h3>Kontakt per E-Mail</h3>
               <p>
-                Falls das Kontaktformular später technisch umgesetzt wird,
-                müssen Zweck, Umfang, Rechtsgrundlage und Speicherdauer der
-                Datenverarbeitung ergänzt werden.
+                Eine E-Mail wird erst durch den Nutzer im eigenen E-Mail-Programm versendet. Angaben zur Verarbeitung empfangener E-Mails und zum Hosting müssen vor einer produktiven Veröffentlichung ergänzt werden.
               </p>
             </div>
 
@@ -109,57 +108,47 @@ export function LegalPage() {
           </section>
 
           <section className="legal-doc-section" id="credits">
-            <h2 className="legal-doc-heading coral">03. Credits</h2>
+            <h2 className="legal-doc-heading coral">03. Bildnachweise</h2>
 
             <div className="legal-credit-grid">
               <article className="legal-credit-card">
                 <h3>UI / UX Design</h3>
-                <h4>System.01</h4>
                 <p>
-                  Editorial Brutalism exploration for an academic web concept
-                  about modular floating event spaces.
+                  Editorial Brutalism für ein Hochschulkonzept modularer schwimmender Veranstaltungsflächen.
                 </p>
               </article>
 
               <article className="legal-credit-card">
-                <h3>Development</h3>
-                <h4>Engine.blue</h4>
+                <h3>Entwicklung</h3>
                 <p>
-                  React, TypeScript, Vite and CSS modules created as a static
-                  student prototype.
+                  Statischer studentischer Prototyp mit React, TypeScript, Vite und CSS.
                 </p>
               </article>
             </div>
 
             <div className="legal-assets-box">
-              <h3>Photography & Assets</h3>
+              <h3>Fotos und Gestaltungsmaterial</h3>
 
               <div className="legal-asset-grid">
                 <article>
-                  <img
-                    src="/assets/images/float-dj.jpg"
-                    alt="Floating stage and DJ setup on water"
-                  />
-                  <h4>Floating stage imagery</h4>
-                  <p>Event atmosphere and hero visuals.</p>
+                  <ImageSlot id="28" />
+                  <h4>Bühnenbilder</h4>
+                  <p>Veranstaltungsatmosphäre und Titelbilder.</p>
                 </article>
 
                 <article>
-                  <img
-                    src="/assets/images/float-piece.jpg"
-                    alt="Close-up of floating platform modules"
-                  />
-                  <h4>Platform module imagery</h4>
-                  <p>Technical and modular detail visuals.</p>
+                  <ImageSlot id="29" />
+                  <h4>Plattformbilder</h4>
+                  <p>Technische und modulare Detailansichten.</p>
                 </article>
 
                 <article>
                   <img
                     src="/assets/logos/blue-platform-logo.png"
-                    alt="blue platform logo"
+                    alt="blue. Plattformlogo"
                   />
-                  <h4>Logo & brand assets</h4>
-                  <p>blue. platform mark and visual identity.</p>
+                  <h4>Logo und Markenmaterial</h4>
+                  <p>Logo und visuelle Identität von blue.</p>
                 </article>
               </div>
             </div>
