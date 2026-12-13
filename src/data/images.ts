@@ -2,7 +2,7 @@
 // Beispiel: src: '/assets/images/01.jpg', alt: 'Beschreibung des Motivs'
 type ImageEntry = { label: string; src: string; alt: string };
 export const imageSlots = {
-  "01": { label: "Startseite – Titelbild", src: "", alt: "" },
+  "01": { label: "Startseite – Titelbild", src: "/assets/images/hero-logo-full.jpg", alt: "blue. Logo mit Slogan Make Magic Moments" },
   "02": { label: "Startseite – Module", src: "", alt: "" },
   "03": { label: "Startseite – Aufbau", src: "", alt: "" },
   "04": { label: "Startseite – Einsatzmöglichkeiten", src: "", alt: "" },

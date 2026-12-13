@@ -155,3 +155,32 @@ body { min-width: 0; }
 @media (max-width: 360px) {
   .blue-services-menu { grid-template-rows: auto; }
 }
+
+/* Bild 01: original branding artwork */
+.home-liquid-visual {
+  background: #080d1b;
+}
+.home-liquid-visual > img[data-image-slot="01"],
+.home-liquid-visual:hover > img[data-image-slot="01"] {
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+  transform: none;
+  transition: none;
+}
+.home-liquid-visual::after {
+  content: none;
+}
+
+/* Contain the golden monstrosity on mobile */
+@media (max-width: 900px) {
+  .home-liquid-visual > img[data-image-slot="01"],
+  .home-liquid-visual:hover > img[data-image-slot="01"] {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: none;
+    transform: none;
+  }
+}
